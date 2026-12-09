@@ -1,0 +1,330 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="1015" viewBox="0 0 1060 1015" role="img" aria-labelledby="title desc">
+    <title id="title">План рабочих мест</title>
+    <desc id="desc">Склад · 2 000 м² · 29 рабочих мест</desc>
+    <style>
+    text { font-family: Segoe UI, Arial, sans-serif; fill: #172c38; }
+    .heading { font-size: 31px; font-weight: 700; }
+    .subtitle { font-size: 15px; fill: #425765; }
+    .dimension { stroke: #5f7481; stroke-width: 1; fill: none; }
+    .dim-label { text-anchor: middle; font-size: 15px; fill: #405867; }
+    .room { font-size: 13px; text-anchor: middle; font-weight: 600; paint-order: stroke; stroke: #fbfcfd; stroke-width: 3px; stroke-linejoin: round; }
+    .outline { fill: #53616b; }
+    .partition { fill: #825d49; }
+    .floor { fill: #edf2f4; }
+    .office { fill: #e5eef9; }
+    .server { fill: #e7e6f1; }
+    .staff { fill: #e3efe8; }
+    .dock { fill: #fbecd9; }
+    .public { fill: #fff4e4; }
+    .showroom { fill: #e6e4f7; }
+    .rack { fill: #d0ddda; stroke: #799390; stroke-width: .6px; }
+    .furniture { fill: #dfcdb9; stroke: #a7896b; stroke-width: .65px; }
+    .step { fill: #e0e6ea; stroke: #84949d; stroke-width: .6px; }
+    .tray { fill: none; stroke: #444b55; stroke-width: 2px; opacity: .63; }
+    .panel { fill: #eff4f6; }
+    .legend { font-size: 14px; }
+    .index { font-size: 8.5px; fill: #fff; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+    .camera { fill: #a23d50; stroke: #fff; stroke-width: 1px; }
+    .camera-arrow { fill: #a23d50; }
+    .camera-fov { fill: #a23d50; opacity: .17; }
+    .wifi { fill: #067a6b; stroke: #fff; stroke-width: 1px; }
+    .cabinet { fill: #60489a; stroke: #fff; stroke-width: 1px; }
+    .pc { fill: #256290; stroke: #fff; stroke-width: .85px; }
+    .printer { fill: #bd641d; stroke: #fff; stroke-width: 1px; }
+    .scanner { fill: #704724; stroke: #fff; stroke-width: 1px; }
+</style>
+    <rect width="1060" height="1015" fill="#fbfcfd"/>
+    <path class="dimension" d="M80 108H980M80 102v12m900-12v12M54 120V840m-6-720h12m-12 720h12"/>
+    
+<text x="80" y="46" class="heading">План рабочих мест</text>
+<text x="80" y="71" class="subtitle">Склад · 2 000 м² · 29 рабочих мест</text>
+<text x="530" y="102" class="dim-label">50 м</text>
+<text x="45" y="480" class="dim-label" transform="rotate(-90 45 480)">40 м</text>
+<g id="floors">
+<polygon class="office" points="80.01,283.49 423.49,283.49 423.49,120.01 80.01,120.01"/>
+<polygon class="office" points="423.51,283.49 653.49,283.49 653.49,120.01 423.51,120.01"/>
+<polygon class="server" points="653.51,155.99 689.49,155.99 689.49,120.01 653.51,120.01"/>
+<polygon class="staff" points="689.51,191.99 789.49,191.99 789.49,120.01 689.51,120.01"/>
+<polygon class="staff" points="789.51,191.99 834.49,191.99 834.49,120.01 789.51,120.01"/>
+<polygon class="staff" points="834.51,191.99 879.49,191.99 879.49,120.01 834.51,120.01"/>
+<polygon class="staff" points="879.51,191.99 938.49,191.99 938.49,120.01 879.51,120.01"/>
+<polygon class="dock" points="80.01,839.99 433.49,839.99 433.49,660.01 80.01,660.01"/>
+<polygon class="dock" points="433.51,839.99 706.99,839.99 706.99,660.01 433.51,660.01"/>
+<polygon class="dock" points="707.01,772.99 942.99,772.99 942.99,660.01 707.01,660.01"/>
+<polygon class="public" points="943.01,772.99 979.99,772.99 979.99,660.01 943.01,660.01"/>
+<polygon class="showroom" points="898.01,659.99 979.99,659.99 979.99,420.01 898.01,420.01"/>
+<polygon class="public" points="707.01,839.99 979.99,839.99 979.99,773.01 707.01,773.01"/>
+<polygon class="floor" points="938.51,192.01 689.49,192.01 689.49,156.01 653.51,156.01 653.51,283.51 80.01,283.51 80.01,659.99 897.99,659.99 897.99,419.99 979.99,419.99 979.99,120.01 938.51,120.01"/>
+</g><g id="architecture">
+<polygon class="outline" points="80.01,122.25 979.99,122.25 979.99,117.75 80.01,117.75"/>
+<polygon class="outline" points="82.25,837.73 82.25,122.27 77.75,122.27 77.75,837.73"/>
+<polygon class="outline" points="982.25,777.99 982.25,122.27 977.75,122.27 977.75,777.99"/>
+<polygon class="outline" points="982.25,837.73 982.25,803.01 977.75,803.01 977.75,837.73"/>
+<polygon class="outline" points="80.01,842.25 232.99,842.25 232.99,837.75 80.01,837.75"/>
+<polygon class="outline" points="287.01,842.25 558.99,842.25 558.99,837.75 287.01,837.75"/>
+<polygon class="outline" points="613.01,842.25 979.99,842.25 979.99,837.75 613.01,837.75"/>
+<polygon class="partition" points="424.40,282.58 424.40,122.27 422.60,122.27 422.60,282.58"/>
+<polygon class="partition" points="654.40,282.58 654.40,122.27 652.60,122.27 652.60,282.58"/>
+<polygon class="partition" points="82.27,284.40 347.99,284.40 347.99,282.60 82.27,282.60"/>
+<polygon class="partition" points="368.01,284.40 577.99,284.40 577.99,282.60 368.01,282.60"/>
+<polygon class="partition" points="598.01,284.40 653.49,284.40 653.49,282.60 598.01,282.60"/>
+<polygon class="partition" points="690.40,191.08 690.40,122.27 688.60,122.27 688.60,191.08"/>
+<polygon class="partition" points="654.42,156.90 667.99,156.90 667.99,155.10 654.42,155.10"/>
+<polygon class="partition" points="684.01,156.90 688.58,156.90 688.58,155.10 684.01,155.10"/>
+<polygon class="partition" points="790.40,153.99 790.40,122.27 788.60,122.27 788.60,153.99"/>
+<polygon class="partition" points="790.40,191.08 790.40,174.01 788.60,174.01 788.60,191.08"/>
+<polygon class="partition" points="835.40,191.08 835.40,122.27 833.60,122.27 833.60,191.08"/>
+<polygon class="partition" points="880.40,191.08 880.40,122.27 878.60,122.27 878.60,191.08"/>
+<polygon class="partition" points="939.40,191.08 939.40,122.27 937.60,122.27 937.60,191.08"/>
+<polygon class="partition" points="789.51,192.90 834.49,192.90 834.49,191.10 789.51,191.10"/>
+<polygon class="partition" points="689.51,192.90 717.99,192.90 717.99,191.10 689.51,191.10"/>
+<polygon class="partition" points="738.01,192.90 789.49,192.90 789.49,191.10 738.01,191.10"/>
+<polygon class="partition" points="834.51,192.90 844.99,192.90 844.99,191.10 834.51,191.10"/>
+<polygon class="partition" points="863.01,192.90 879.49,192.90 879.49,191.10 863.01,191.10"/>
+<polygon class="partition" points="879.51,192.90 900.99,192.90 900.99,191.10 879.51,191.10"/>
+<polygon class="partition" points="923.01,192.90 938.49,192.90 938.49,191.10 923.01,191.10"/>
+<polygon class="partition" points="82.27,660.90 182.99,660.90 182.99,659.10 82.27,659.10"/>
+<polygon class="partition" points="255.01,660.90 433.49,660.90 433.49,659.10 255.01,659.10"/>
+<polygon class="partition" points="433.51,660.90 517.99,660.90 517.99,659.10 433.51,659.10"/>
+<polygon class="partition" points="590.01,660.90 706.99,660.90 706.99,659.10 590.01,659.10"/>
+<polygon class="partition" points="707.01,660.90 853.99,660.90 853.99,659.10 707.01,659.10"/>
+<polygon class="partition" points="881.01,660.90 897.99,660.90 897.99,659.10 881.01,659.10"/>
+<polygon class="partition" points="434.40,736.99 434.40,660.92 432.60,660.92 432.60,736.99"/>
+<polygon class="partition" points="434.40,837.73 434.40,791.01 432.60,791.01 432.60,837.73"/>
+<polygon class="partition" points="707.90,726.99 707.90,660.92 706.10,660.92 706.10,726.99"/>
+<polygon class="partition" points="707.90,837.73 707.90,763.01 706.10,763.01 706.10,837.73"/>
+<polygon class="partition" points="898.01,420.90 977.73,420.90 977.73,419.10 898.01,419.10"/>
+<polygon class="partition" points="898.90,659.08 898.90,420.92 897.10,420.92 897.10,659.08"/>
+<polygon class="partition" points="898.01,660.90 950.99,660.90 950.99,659.10 898.01,659.10"/>
+<polygon class="partition" points="975.01,660.90 977.73,660.90 977.73,659.10 975.01,659.10"/>
+<polygon class="partition" points="943.90,772.08 943.90,660.92 942.10,660.92 942.10,772.08"/>
+<polygon class="partition" points="707.92,773.90 717.99,773.90 717.99,772.10 707.92,772.10"/>
+<polygon class="partition" points="740.01,773.90 749.99,773.90 749.99,772.10 740.01,772.10"/>
+<polygon class="partition" points="750.01,773.90 885.99,773.90 885.99,772.10 750.01,772.10"/>
+<polygon class="partition" points="886.01,773.90 942.99,773.90 942.99,772.10 886.01,772.10"/>
+<polygon class="step" points="233.00,869.00 287.00,869.00 287.00,840.02 233.00,840.02"/>
+<polygon class="step" points="559.00,869.00 613.00,869.00 613.00,840.02 559.00,840.02"/>
+<polygon class="step" points="980.02,803.00 1003.00,803.00 1003.00,778.00 980.02,778.00"/>
+<polygon class="step" points="913.00,105.00 949.00,105.00 949.00,75.00 913.00,75.00"/>
+<polygon class="step" points="920.56,97.11 941.44,97.11 941.44,82.89 920.56,82.89"/>
+</g><g id="rack-layout">
+<polygon class="rack" points="185.32,374.11 185.32,349.89 211.69,349.89 211.69,374.11"/>
+<polygon class="rack" points="212.31,374.11 212.31,349.89 238.68,349.89 238.68,374.11"/>
+<polygon class="rack" points="239.31,374.11 239.31,349.89 265.68,349.89 265.68,374.11"/>
+<polygon class="rack" points="266.31,374.11 266.31,349.89 292.68,349.89 292.68,374.11"/>
+<polygon class="rack" points="293.31,374.11 293.31,349.89 319.68,349.89 319.68,374.11"/>
+<polygon class="rack" points="320.31,374.11 320.31,349.89 346.68,349.89 346.68,374.11"/>
+<polygon class="rack" points="347.31,374.11 347.31,349.89 373.68,349.89 373.68,374.11"/>
+<polygon class="rack" points="374.32,374.11 374.32,349.89 400.69,349.89 400.69,374.11"/>
+<polygon class="rack" points="401.32,374.11 401.32,349.89 427.69,349.89 427.69,374.11"/>
+<polygon class="rack" points="428.32,374.11 428.32,349.89 454.69,349.89 454.69,374.11"/>
+<polygon class="rack" points="455.32,374.11 455.32,349.89 481.69,349.89 481.69,374.11"/>
+<polygon class="rack" points="482.32,374.11 482.32,349.89 508.69,349.89 508.69,374.11"/>
+<polygon class="rack" points="509.32,374.11 509.32,349.89 535.69,349.89 535.69,374.11"/>
+<polygon class="rack" points="536.32,374.11 536.32,349.89 562.69,349.89 562.69,374.11"/>
+<polygon class="rack" points="563.32,374.11 563.32,349.89 589.69,349.89 589.69,374.11"/>
+<polygon class="rack" points="590.32,374.11 590.32,349.89 616.69,349.89 616.69,374.11"/>
+<polygon class="rack" points="617.32,374.11 617.32,349.89 643.69,349.89 643.69,374.11"/>
+<polygon class="rack" points="644.31,374.11 644.31,349.89 670.68,349.89 670.68,374.11"/>
+<polygon class="rack" points="671.32,374.11 671.32,349.89 697.68,349.89 697.68,374.11"/>
+<polygon class="rack" points="698.32,374.11 698.32,349.89 724.68,349.89 724.68,374.11"/>
+<polygon class="rack" points="725.32,374.11 725.32,349.89 751.68,349.89 751.68,374.11"/>
+<polygon class="rack" points="752.32,374.11 752.32,349.89 778.68,349.89 778.68,374.11"/>
+<polygon class="rack" points="779.32,374.11 779.32,349.89 805.68,349.89 805.68,374.11"/>
+<polygon class="rack" points="806.32,374.11 806.32,349.89 832.68,349.89 832.68,374.11"/>
+<polygon class="rack" points="185.32,455.11 185.32,430.89 211.69,430.89 211.69,455.11"/>
+<polygon class="rack" points="212.31,455.11 212.31,430.89 238.68,430.89 238.68,455.11"/>
+<polygon class="rack" points="239.31,455.11 239.31,430.89 265.68,430.89 265.68,455.11"/>
+<polygon class="rack" points="266.31,455.11 266.31,430.89 292.68,430.89 292.68,455.11"/>
+<polygon class="rack" points="293.31,455.11 293.31,430.89 319.68,430.89 319.68,455.11"/>
+<polygon class="rack" points="320.31,455.11 320.31,430.89 346.68,430.89 346.68,455.11"/>
+<polygon class="rack" points="347.31,455.11 347.31,430.89 373.68,430.89 373.68,455.11"/>
+<polygon class="rack" points="374.32,455.11 374.32,430.89 400.69,430.89 400.69,455.11"/>
+<polygon class="rack" points="401.32,455.11 401.32,430.89 427.69,430.89 427.69,455.11"/>
+<polygon class="rack" points="428.32,455.11 428.32,430.89 454.69,430.89 454.69,455.11"/>
+<polygon class="rack" points="455.32,455.11 455.32,430.89 481.69,430.89 481.69,455.11"/>
+<polygon class="rack" points="482.32,455.11 482.32,430.89 508.69,430.89 508.69,455.11"/>
+<polygon class="rack" points="509.32,455.11 509.32,430.89 535.69,430.89 535.69,455.11"/>
+<polygon class="rack" points="536.32,455.11 536.32,430.89 562.69,430.89 562.69,455.11"/>
+<polygon class="rack" points="563.32,455.11 563.32,430.89 589.69,430.89 589.69,455.11"/>
+<polygon class="rack" points="590.32,455.11 590.32,430.89 616.69,430.89 616.69,455.11"/>
+<polygon class="rack" points="617.32,455.11 617.32,430.89 643.69,430.89 643.69,455.11"/>
+<polygon class="rack" points="644.31,455.11 644.31,430.89 670.68,430.89 670.68,455.11"/>
+<polygon class="rack" points="671.32,455.11 671.32,430.89 697.68,430.89 697.68,455.11"/>
+<polygon class="rack" points="698.32,455.11 698.32,430.89 724.68,430.89 724.68,455.11"/>
+<polygon class="rack" points="725.32,455.11 725.32,430.89 751.68,430.89 751.68,455.11"/>
+<polygon class="rack" points="752.32,455.11 752.32,430.89 778.68,430.89 778.68,455.11"/>
+<polygon class="rack" points="779.32,455.11 779.32,430.89 805.68,430.89 805.68,455.11"/>
+<polygon class="rack" points="806.32,455.11 806.32,430.89 832.68,430.89 832.68,455.11"/>
+<polygon class="rack" points="185.32,536.11 185.32,511.89 211.69,511.89 211.69,536.11"/>
+<polygon class="rack" points="212.31,536.11 212.31,511.89 238.68,511.89 238.68,536.11"/>
+<polygon class="rack" points="239.31,536.11 239.31,511.89 265.68,511.89 265.68,536.11"/>
+<polygon class="rack" points="266.31,536.11 266.31,511.89 292.68,511.89 292.68,536.11"/>
+<polygon class="rack" points="293.31,536.11 293.31,511.89 319.68,511.89 319.68,536.11"/>
+<polygon class="rack" points="320.31,536.11 320.31,511.89 346.68,511.89 346.68,536.11"/>
+<polygon class="rack" points="347.31,536.11 347.31,511.89 373.68,511.89 373.68,536.11"/>
+<polygon class="rack" points="374.32,536.11 374.32,511.89 400.69,511.89 400.69,536.11"/>
+<polygon class="rack" points="401.32,536.11 401.32,511.89 427.69,511.89 427.69,536.11"/>
+<polygon class="rack" points="428.32,536.11 428.32,511.89 454.69,511.89 454.69,536.11"/>
+<polygon class="rack" points="455.32,536.11 455.32,511.89 481.69,511.89 481.69,536.11"/>
+<polygon class="rack" points="482.32,536.11 482.32,511.89 508.69,511.89 508.69,536.11"/>
+<polygon class="rack" points="509.32,536.11 509.32,511.89 535.69,511.89 535.69,536.11"/>
+<polygon class="rack" points="536.32,536.11 536.32,511.89 562.69,511.89 562.69,536.11"/>
+<polygon class="rack" points="563.32,536.11 563.32,511.89 589.69,511.89 589.69,536.11"/>
+<polygon class="rack" points="590.32,536.11 590.32,511.89 616.69,511.89 616.69,536.11"/>
+<polygon class="rack" points="617.32,536.11 617.32,511.89 643.69,511.89 643.69,536.11"/>
+<polygon class="rack" points="644.31,536.11 644.31,511.89 670.68,511.89 670.68,536.11"/>
+<polygon class="rack" points="671.32,536.11 671.32,511.89 697.68,511.89 697.68,536.11"/>
+<polygon class="rack" points="698.32,536.11 698.32,511.89 724.68,511.89 724.68,536.11"/>
+<polygon class="rack" points="725.32,536.11 725.32,511.89 751.68,511.89 751.68,536.11"/>
+<polygon class="rack" points="752.32,536.11 752.32,511.89 778.68,511.89 778.68,536.11"/>
+<polygon class="rack" points="779.32,536.11 779.32,511.89 805.68,511.89 805.68,536.11"/>
+<polygon class="rack" points="806.32,536.11 806.32,511.89 832.68,511.89 832.68,536.11"/>
+<polygon class="rack" points="185.32,617.10 185.32,592.90 211.69,592.90 211.69,617.10"/>
+<polygon class="rack" points="212.31,617.10 212.31,592.90 238.68,592.90 238.68,617.10"/>
+<polygon class="rack" points="239.31,617.10 239.31,592.90 265.68,592.90 265.68,617.10"/>
+<polygon class="rack" points="266.31,617.10 266.31,592.90 292.68,592.90 292.68,617.10"/>
+<polygon class="rack" points="293.31,617.10 293.31,592.90 319.68,592.90 319.68,617.10"/>
+<polygon class="rack" points="320.31,617.10 320.31,592.90 346.68,592.90 346.68,617.10"/>
+<polygon class="rack" points="347.31,617.10 347.31,592.90 373.68,592.90 373.68,617.10"/>
+<polygon class="rack" points="374.32,617.10 374.32,592.90 400.69,592.90 400.69,617.10"/>
+<polygon class="rack" points="401.32,617.10 401.32,592.90 427.69,592.90 427.69,617.10"/>
+<polygon class="rack" points="428.32,617.10 428.32,592.90 454.69,592.90 454.69,617.10"/>
+<polygon class="rack" points="455.32,617.10 455.32,592.90 481.69,592.90 481.69,617.10"/>
+<polygon class="rack" points="482.32,617.10 482.32,592.90 508.69,592.90 508.69,617.10"/>
+<polygon class="rack" points="509.32,617.10 509.32,592.90 535.69,592.90 535.69,617.10"/>
+<polygon class="rack" points="536.32,617.10 536.32,592.90 562.69,592.90 562.69,617.10"/>
+<polygon class="rack" points="563.32,617.10 563.32,592.90 589.69,592.90 589.69,617.10"/>
+<polygon class="rack" points="590.32,617.10 590.32,592.90 616.69,592.90 616.69,617.10"/>
+<polygon class="rack" points="617.32,617.10 617.32,592.90 643.69,592.90 643.69,617.10"/>
+<polygon class="rack" points="644.31,617.10 644.31,592.90 670.68,592.90 670.68,617.10"/>
+<polygon class="rack" points="671.32,617.10 671.32,592.90 697.68,592.90 697.68,617.10"/>
+<polygon class="rack" points="698.32,617.10 698.32,592.90 724.68,592.90 724.68,617.10"/>
+<polygon class="rack" points="725.32,617.10 725.32,592.90 751.68,592.90 751.68,617.10"/>
+<polygon class="rack" points="752.32,617.10 752.32,592.90 778.68,592.90 778.68,617.10"/>
+<polygon class="rack" points="779.32,617.10 779.32,592.90 805.68,592.90 805.68,617.10"/>
+<polygon class="rack" points="806.32,617.10 806.32,592.90 832.68,592.90 832.68,617.10"/>
+<polygon class="rack" points="99.00,836.00 99.00,818.00 153.00,818.00 153.00,836.00"/>
+<polygon class="rack" points="153.02,836.00 153.02,818.00 189.02,818.00 189.02,836.00"/>
+<polygon class="rack" points="189.04,836.00 189.04,818.00 207.04,818.00 207.04,836.00"/>
+<polygon class="rack" points="300.00,836.00 300.00,818.00 354.00,818.00 354.00,836.00"/>
+<polygon class="rack" points="354.02,836.00 354.02,818.00 390.02,818.00 390.02,836.00"/>
+<polygon class="rack" points="390.04,836.00 390.04,818.00 408.04,818.00 408.04,836.00"/>
+<polygon class="rack" points="102.00,736.00 84.00,736.00 84.00,682.00 102.00,682.00"/>
+<polygon class="rack" points="102.00,790.02 84.00,790.02 84.00,736.02 102.00,736.02"/>
+<polygon class="rack" points="102.00,808.04 84.00,808.04 84.00,790.04 102.00,790.04"/>
+<polygon class="rack" points="445.00,836.00 445.00,818.00 499.00,818.00 499.00,836.00"/>
+<polygon class="rack" points="499.02,836.00 499.02,818.00 535.02,818.00 535.02,836.00"/>
+<polygon class="rack" points="535.04,836.00 535.04,818.00 553.04,818.00 553.04,836.00"/>
+<polygon class="rack" points="623.00,836.00 623.00,818.00 677.00,818.00 677.00,836.00"/>
+<polygon class="rack" points="677.02,836.00 677.02,818.00 695.02,818.00 695.02,836.00"/>
+<polygon class="rack" points="454.00,731.00 436.00,731.00 436.00,695.00 454.00,695.00"/>
+<polygon class="rack" points="704.00,717.00 686.00,717.00 686.00,681.00 704.00,681.00"/>
+<polygon class="rack" points="720.00,682.00 720.00,664.00 774.00,664.00 774.00,682.00"/>
+<polygon class="rack" points="774.02,682.00 774.02,664.00 810.02,664.00 810.02,682.00"/>
+<polygon class="rack" points="810.04,682.00 810.04,664.00 828.04,664.00 828.04,682.00"/>
+<polygon class="rack" points="889.00,682.00 889.00,664.00 925.00,664.00 925.00,682.00"/>
+<polygon class="rack" points="728.00,721.00 710.00,721.00 710.00,685.00 728.00,685.00"/>
+</g><g id="furniture-layout">
+<polygon class="furniture" points="172.15,372.98 183.85,372.98 183.85,351.02 172.15,351.02"/>
+<polygon class="furniture" points="834.15,372.98 845.85,372.98 845.85,351.02 834.15,351.02"/>
+<polygon class="furniture" points="172.15,453.98 183.85,453.98 183.85,432.02 172.15,432.02"/>
+<polygon class="furniture" points="834.15,453.98 845.85,453.98 845.85,432.02 834.15,432.02"/>
+<polygon class="furniture" points="172.15,534.98 183.85,534.98 183.85,513.02 172.15,513.02"/>
+<polygon class="furniture" points="834.15,534.98 845.85,534.98 845.85,513.02 834.15,513.02"/>
+<polygon class="furniture" points="172.15,615.98 183.85,615.98 183.85,594.02 172.15,594.02"/>
+<polygon class="furniture" points="834.15,615.98 845.85,615.98 845.85,594.02 834.15,594.02"/>
+<polygon class="furniture" points="82.27,628.30 121.87,628.30 121.87,541.90 82.27,541.90"/>
+<polygon class="furniture" points="82.27,533.80 121.87,533.80 121.87,447.40 82.27,447.40"/>
+<polygon class="furniture" points="938.13,310.10 977.73,310.10 977.73,223.70 938.13,223.70"/>
+<polygon class="furniture" points="938.13,404.60 977.73,404.60 977.73,318.20 938.13,318.20"/>
+<polygon class="furniture" points="163.94,138.45 194.00,138.45 194.00,124.41 163.94,124.41"/>
+<polygon class="furniture" points="229.94,138.45 260.00,138.45 260.00,124.41 229.94,124.41"/>
+<polygon class="furniture" points="295.94,138.45 326.00,138.45 326.00,124.41 295.94,124.41"/>
+<polygon class="furniture" points="194.06,266.38 164.00,266.38 164.00,280.42 194.06,280.42"/>
+<polygon class="furniture" points="260.06,266.38 230.00,266.38 230.00,280.42 260.06,280.42"/>
+<polygon class="furniture" points="326.06,266.38 296.00,266.38 296.00,280.42 326.06,280.42"/>
+<polygon class="furniture" points="98.45,234.06 98.45,204.00 84.41,204.00 84.41,234.06"/>
+<polygon class="furniture" points="406.38,203.94 406.38,234.00 420.42,234.00 420.42,203.94"/>
+<polygon class="furniture" points="515.94,138.45 546.00,138.45 546.00,124.41 515.94,124.41"/>
+<polygon class="furniture" points="546.06,266.38 516.00,266.38 516.00,280.42 546.06,280.42"/>
+<polygon class="furniture" points="440.62,234.06 440.62,204.00 426.58,204.00 426.58,234.06"/>
+<polygon class="furniture" points="636.38,203.94 636.38,234.00 650.42,234.00 650.42,203.94"/>
+<polygon class="furniture" points="206.00,144.00 224.00,144.00 224.00,135.00 206.00,135.00"/>
+<polygon class="furniture" points="206.00,282.00 224.00,282.00 224.00,273.00 206.00,273.00"/>
+<polygon class="furniture" points="552.00,144.00 570.00,144.00 570.00,135.00 552.00,135.00"/>
+<polygon class="furniture" points="552.00,282.00 570.00,282.00 570.00,273.00 552.00,273.00"/>
+<polygon class="furniture" points="725.00,166.47 761.00,166.47 761.00,151.53 725.00,151.53"/>
+<polygon class="furniture" points="86.49,609.19 88.53,606.34 86.18,604.67 84.15,607.52"/>
+<polygon class="furniture" points="86.43,514.16 88.49,511.42 86.18,509.69 84.12,512.43"/>
+<polygon class="furniture" points="973.51,242.81 971.47,245.66 973.82,247.33 975.85,244.48"/>
+<polygon class="furniture" points="973.51,337.81 971.47,340.66 973.82,342.33 975.85,339.48"/>
+<polygon class="furniture" points="775.96,760.02 754.00,760.02 754.00,772.08 775.96,772.08"/>
+<polygon class="furniture" points="825.96,760.02 804.00,760.02 804.00,772.08 825.96,772.08"/>
+<polygon class="furniture" points="875.96,760.02 854.00,760.02 854.00,772.08 875.96,772.08"/>
+<polygon class="furniture" points="896.00,761.00 914.00,761.00 914.00,752.00 896.00,752.00"/>
+<polygon class="furniture" points="920.00,761.00 938.00,761.00 938.00,752.00 920.00,752.00"/>
+<polygon class="furniture" points="302.00,672.98 323.96,672.98 323.96,660.92 302.00,660.92"/>
+<polygon class="furniture" points="362.00,672.98 383.96,672.98 383.96,660.92 362.00,660.92"/>
+<polygon class="furniture" points="465.00,672.98 486.96,672.98 486.96,660.92 465.00,660.92"/>
+<polygon class="furniture" points="626.00,672.98 647.96,672.98 647.96,660.92 626.00,660.92"/>
+<polygon class="furniture" points="278.08,669.95 278.08,678.05 293.92,678.05 293.92,669.95"/>
+<polygon class="furniture" points="336.08,669.95 336.08,678.05 351.92,678.05 351.92,669.95"/>
+<polygon class="furniture" points="397.08,669.95 397.08,678.05 412.92,678.05 412.92,669.95"/>
+<polygon class="furniture" points="442.08,669.95 442.08,678.05 457.92,678.05 457.92,669.95"/>
+<polygon class="furniture" points="495.08,669.95 495.08,678.05 510.92,678.05 510.92,669.95"/>
+<polygon class="furniture" points="660.08,669.95 660.08,678.05 675.92,678.05 675.92,669.95"/>
+<polygon class="furniture" points="910.98,482.00 910.98,460.04 898.92,460.04 898.92,482.00"/>
+<polygon class="furniture" points="910.98,546.00 910.98,524.04 898.92,524.04 898.92,546.00"/>
+</g><g id="room-labels">
+<text x="258" y="213" class="room" >Офис · 8 мест</text>
+<text x="539" y="206" class="room" >Офис · 4 места</text>
+<text x="676" y="175" class="room" >Серверная</text>
+<text x="738" y="211" class="room" >Комната приёма пищи</text>
+<text x="812" y="168" class="room" >Кухня</text>
+<text x="857" y="165" class="room" >С/У 1</text>
+<text x="910" y="165" class="room" >С/У 2</text>
+<text x="505" y="311" class="room" >Хранение и комплектация</text>
+<text x="942" y="567" class="room" >Шоурум</text>
+<text x="267" y="715" class="room" >Отгрузка</text>
+<text x="550" y="719" class="room" >Приёмка</text>
+<text x="832" y="714" class="room" >Выдача</text>
+<text x="828" y="815" class="room" >Клиентская зона</text>
+<text x="260" y="882" class="room" >Дебаркадер · отгрузка</text>
+<text x="586" y="882" class="room" >Дебаркадер · приёмка</text>
+<text x="1008" y="817" class="room" >Вход</text>
+</g>
+<g id="workstations">
+<g id="workstation-01" transform="translate(178.97 131.43)"><title>01 · Офис на 8 мест · ПК Pentium, два монитора</title><circle r="8.3" fill="#1d5578" stroke="#fff"/><text class="index">01</text></g>
+<g id="workstation-02" transform="translate(244.97 131.43)"><title>02 · Офис на 8 мест · ПК Pentium, два монитора</title><circle r="8.3" fill="#1d5578" stroke="#fff"/><text class="index">02</text></g>
+<g id="workstation-03" transform="translate(310.97 131.43)"><title>03 · Офис на 8 мест · ПК Pentium, два монитора</title><circle r="8.3" fill="#1d5578" stroke="#fff"/><text class="index">03</text></g>
+<g id="workstation-04" transform="translate(413.40 218.97)"><title>04 · Офис на 8 мест · ПК Pentium, два монитора</title><circle r="8.3" fill="#1d5578" stroke="#fff"/><text class="index">04</text></g>
+<g id="workstation-05" transform="translate(91.43 219.03)"><title>05 · Офис на 8 мест · ПК Pentium, два монитора</title><circle r="8.3" fill="#1d5578" stroke="#fff"/><text class="index">05</text></g>
+<g id="workstation-06" transform="translate(179.03 273.40)"><title>06 · Офис на 8 мест · ПК Pentium, два монитора</title><circle r="8.3" fill="#1d5578" stroke="#fff"/><text class="index">06</text></g>
+<g id="workstation-07" transform="translate(245.03 273.40)"><title>07 · Офис на 8 мест · ПК Pentium, два монитора</title><circle r="8.3" fill="#1d5578" stroke="#fff"/><text class="index">07</text></g>
+<g id="workstation-08" transform="translate(311.03 273.40)"><title>08 · Офис на 8 мест · ПК Pentium, два монитора</title><circle r="8.3" fill="#1d5578" stroke="#fff"/><text class="index">08</text></g>
+<g id="workstation-09" transform="translate(530.97 131.43)"><title>09 · Офис на 4 места · ПК Pentium, два монитора</title><circle r="8.3" fill="#1d5578" stroke="#fff"/><text class="index">09</text></g>
+<g id="workstation-10" transform="translate(643.40 218.97)"><title>10 · Офис на 4 места · ПК Pentium, два монитора</title><circle r="8.3" fill="#1d5578" stroke="#fff"/><text class="index">10</text></g>
+<g id="workstation-11" transform="translate(433.60 219.03)"><title>11 · Офис на 4 места · ПК Pentium, два монитора</title><circle r="8.3" fill="#1d5578" stroke="#fff"/><text class="index">11</text></g>
+<g id="workstation-12" transform="translate(531.03 273.40)"><title>12 · Офис на 4 места · ПК Pentium, два монитора</title><circle r="8.3" fill="#1d5578" stroke="#fff"/><text class="index">12</text></g>
+<g id="workstation-13" transform="translate(312.98 666.95)"><title>13 · Отгрузка · ПК Pentium, один монитор</title><circle r="8.3" fill="#1d5578" stroke="#fff"/><text class="index">13</text></g>
+<g id="workstation-14" transform="translate(372.98 666.95)"><title>14 · Отгрузка · ПК Pentium, один монитор</title><circle r="8.3" fill="#1d5578" stroke="#fff"/><text class="index">14</text></g>
+<g id="workstation-15" transform="translate(475.98 666.95)"><title>15 · Приёмка · ПК Pentium, один монитор</title><circle r="8.3" fill="#1d5578" stroke="#fff"/><text class="index">15</text></g>
+<g id="workstation-16" transform="translate(636.98 666.95)"><title>16 · Приёмка · ПК Pentium, один монитор</title><circle r="8.3" fill="#1d5578" stroke="#fff"/><text class="index">16</text></g>
+<g id="workstation-17" transform="translate(764.98 766.05)"><title>17 · Выдача · ПК Pentium, один монитор</title><circle r="8.3" fill="#1d5578" stroke="#fff"/><text class="index">17</text></g>
+<g id="workstation-18" transform="translate(814.98 766.05)"><title>18 · Выдача · ПК Pentium, один монитор</title><circle r="8.3" fill="#1d5578" stroke="#fff"/><text class="index">18</text></g>
+<g id="workstation-19" transform="translate(864.98 766.05)"><title>19 · Выдача · ПК Pentium, один монитор</title><circle r="8.3" fill="#1d5578" stroke="#fff"/><text class="index">19</text></g>
+<g id="workstation-20" transform="translate(178.00 362.00)"><title>20 · Ряд 01 · слева · ПК Pentium, один монитор</title><circle r="8.3" fill="#1d5578" stroke="#fff"/><text class="index">20</text></g>
+<g id="workstation-21" transform="translate(840.00 362.00)"><title>21 · Ряд 01 · справа · ПК Pentium, один монитор</title><circle r="8.3" fill="#1d5578" stroke="#fff"/><text class="index">21</text></g>
+<g id="workstation-22" transform="translate(178.00 443.00)"><title>22 · Ряд 02 · слева · ПК Pentium, один монитор</title><circle r="8.3" fill="#1d5578" stroke="#fff"/><text class="index">22</text></g>
+<g id="workstation-23" transform="translate(840.00 443.00)"><title>23 · Ряд 02 · справа · ПК Pentium, один монитор</title><circle r="8.3" fill="#1d5578" stroke="#fff"/><text class="index">23</text></g>
+<g id="workstation-24" transform="translate(178.00 524.00)"><title>24 · Ряд 03 · слева · ПК Pentium, один монитор</title><circle r="8.3" fill="#1d5578" stroke="#fff"/><text class="index">24</text></g>
+<g id="workstation-25" transform="translate(840.00 524.00)"><title>25 · Ряд 03 · справа · ПК Pentium, один монитор</title><circle r="8.3" fill="#1d5578" stroke="#fff"/><text class="index">25</text></g>
+<g id="workstation-26" transform="translate(178.00 605.00)"><title>26 · Ряд 04 · слева · ПК Pentium, один монитор</title><circle r="8.3" fill="#1d5578" stroke="#fff"/><text class="index">26</text></g>
+<g id="workstation-27" transform="translate(840.00 605.00)"><title>27 · Ряд 04 · справа · ПК Pentium, один монитор</title><circle r="8.3" fill="#1d5578" stroke="#fff"/><text class="index">27</text></g>
+<g id="workstation-28" transform="translate(904.95 471.02)"><title>28 · Шоурум · ПК Pentium, один монитор</title><circle r="8.3" fill="#1d5578" stroke="#fff"/><text class="index">28</text></g>
+<g id="workstation-29" transform="translate(904.95 535.02)"><title>29 · Шоурум · ПК Pentium, один монитор</title><circle r="8.3" fill="#1d5578" stroke="#fff"/><text class="index">29</text></g>
+</g><rect x="80" y="911" width="900" height="74" rx="10" class="panel"/>
+<text x="100" y="937" class="legend" >01–08  Офис на 8 мест     ·     09–12  Офис на 4 места     ·     13–14  Отгрузка     ·     15–16  Приёмка</text>
+<text x="100" y="963" class="legend" >17–19  Выдача     ·     20–27  Торцы стеллажей     ·     28–29  Шоурум</text>
+</svg>

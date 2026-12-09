@@ -1,0 +1,57 @@
+<section id="warehouse-layout" aria-label="Эскиз склада на 2 000 квадратных метров">
+  <style>
+    #warehouse-layout .plan {
+      display: grid;
+      grid-template-columns: 2fr 2fr 1fr;
+      grid-template-rows: 7fr 3fr;
+      aspect-ratio: 5 / 4;
+      border: 1px solid var(--border);
+    }
+    #warehouse-layout .zone {
+      display: grid;
+      place-content: center;
+      text-align: center;
+      padding: 2px;
+      overflow-wrap: anywhere;
+      background: color-mix(in srgb, var(--zone) 14%, var(--background));
+      color: var(--foreground);
+    }
+    #warehouse-layout .storage {
+      grid-column: 1 / -1;
+      border-bottom: 1px solid var(--border);
+      --zone: var(--viz-series-1);
+    }
+    #warehouse-layout .receiving { --zone: var(--viz-series-2); }
+    #warehouse-layout .shipping { --zone: var(--viz-series-3); }
+    #warehouse-layout .pickup { --zone: var(--viz-series-4); }
+    #warehouse-layout .shipping, #warehouse-layout .pickup {
+      border-left: 1px solid var(--border);
+    }
+    #warehouse-layout .doors {
+      display: grid;
+      grid-template-columns: 2fr 2fr 1fr;
+      text-align: center;
+    }
+    #warehouse-layout .doors span {
+      padding: 0.35em 2px;
+      overflow-wrap: anywhere;
+    }
+    #warehouse-layout .dock {
+      border-top: 3px solid var(--door);
+      margin-inline: 8%;
+    }
+    #warehouse-layout .dimensions { margin-bottom: .5em; }
+  </style>
+  <h3 class="dimensions">Склад · 50 × 40 м · 2 000 м²</h3>
+  <div class="plan">
+    <div class="zone storage">Хранение и комплектация<br>1 400 м²</div>
+    <div class="zone receiving">Приёмка<br>240 м²</div>
+    <div class="zone shipping">Отгрузка<br>240 м²</div>
+    <div class="zone pickup">Выдача<br>120 м²</div>
+  </div>
+  <div class="doors text-small">
+    <span class="dock" style="--door:var(--viz-series-2)">Дебаркадер 1</span>
+    <span class="dock" style="--door:var(--viz-series-3)">Дебаркадер 2</span>
+    <span>Вход <br>с торца ↱</span>
+  </div>
+</section>

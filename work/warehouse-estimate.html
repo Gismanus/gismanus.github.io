@@ -1,0 +1,809 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Смета оборудования склада</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f4f6f4; --surface: #fff; --ink: #1b2422; --muted: #54645e;
+    --line: #dae3de; --accent: #2f5d50; --soft: #e3ede9; --button: #fff; --warn: #8d4d16;
+    font: 15px/1.48 "Segoe UI", system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141a17; --surface: #1d2822; --ink: #e6eee9; --muted: #a4b7ad;
+      --line: #37453e; --accent: #9bcbbb; --soft: #283d32; --button: #14241d; --warn: #f5ba82;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); }
+  main { max-width: 970px; margin: auto; padding: 32px 16px 56px; display: grid; gap: 24px; }
+  header, section, #groups { display: grid; gap: 10px; }
+  #groups { gap: 21px; }
+  h1, h2, p { margin: 0; }
+  h1 { font-size: clamp(26px,5vw,36px); line-height: 1.15; letter-spacing: -.025em; }
+  h2 { font-size: 19px; }
+  .muted, .note { color: var(--muted); }
+  .note, .status { font-size: 13px; }
+  .status[data-incomplete="true"] { color: var(--warn); }
+  .summary, .payment { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 10px; }
+  .payment { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .tile, .list { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+  .tile { display: grid; gap: 4px; align-content: start; padding: 12px 14px; }
+  .tile span { color: var(--muted); font-size: 13px; }
+  .tile strong { font-size: clamp(16px,2.6vw,23px); line-height: 1.25; overflow-wrap: anywhere; }
+  .tile.main { background: var(--soft); border-color: var(--accent); }
+  .section-title { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .row {
+    display: grid; grid-template-columns: 22px minmax(0,1fr) minmax(100px,.4fr) minmax(105px,.45fr) minmax(94px,.37fr) 5cm;
+    gap: 10px; align-items: center; padding: 9px 14px; border-top: 1px solid var(--line);
+  }
+  .row:first-child { border-top: 0; }
+  .work-row { color: var(--muted); font-size: 13px; padding-block: 5px; }
+  .work-row .name { padding-left: 15px; }
+  .name { min-width: 0; overflow-wrap: anywhere; }
+  .variant { display: block; width: 100%; margin: 5px 0; padding: 5px; border: 1px solid var(--line); border-radius: 6px; color: var(--ink); background: var(--bg); font: inherit; }
+  .photo-heading { text-align: center; }
+  .equipment-shot {
+    position: relative; display: block; width: 5cm; height: 5cm;
+    overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: white;
+  }
+  .equipment-shot img {
+    position: absolute; width: 400%; height: 400%; max-width: none;
+    left: calc(-100% * var(--asset-column)); top: calc(-100% * var(--asset-row));
+  }
+  .columns, .unit { font-size: 12px; color: var(--muted); }
+  .unit { white-space: nowrap; }
+  .note { display: block; }
+  .source { display: inline-block; margin-left: 6px; color: var(--accent); }
+  .gallery { min-width: 0; }
+  .gallery-frame {
+    display: block; width: 100%; padding: 0; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden;
+    background: #2d3030; border: 1px solid var(--line);
+  }
+  .gallery-frame img { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .gallery-controls { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .gallery-nav, .gallery-dots { display: flex; align-items: center; gap: 5px; }
+  .gallery-controls button { padding: 4px 10px; }
+  .gallery-dots button { width: 26px; height: 26px; padding: 0; border: 0; display: grid; place-items: center; }
+  .gallery-dots button::after { content: ""; width: 10px; height: 10px; border: 1px solid var(--accent); border-radius: 50%; }
+  .gallery-dots button[aria-current="true"]::after { background: var(--accent); }
+  .plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .plan {
+    display: grid; gap: 7px; min-width: 0; padding: 9px; background: var(--surface);
+    color: var(--accent); border: 1px solid var(--line); border-radius: 10px;
+  }
+  .plan img { display: block; width: 100%; height: auto; aspect-ratio: 1060 / 1015; object-fit: contain; border-radius: 5px; }
+  .plan span { padding: 0 4px 3px; font-weight: 600; }
+  .numeric { text-align: right; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .amount, .section-title output { font-weight: 600; }
+  .field { display: flex; align-items: center; justify-content: flex-end; gap: 6px; }
+  input[type="text"] {
+    min-width: 0; width: 100%; max-width: 100px; padding: 5px 7px; text-align: right;
+    background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; font: inherit;
+  }
+  input[type="checkbox"] { width: 17px; height: 17px; margin: 0; accent-color: var(--accent); }
+  input[aria-invalid="true"] { border-color: var(--warn); }
+  .row[data-on="false"] .name, .row[data-on="false"] .numeric { color: var(--muted); }
+  .percent { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .percent input { width: 66px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 9px; }
+  button { border-radius: 8px; border: 1px solid var(--line); padding: 9px 14px; background: var(--surface); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
+  #print-button { border-color: var(--accent); background: var(--accent); color: var(--button); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  #copy-fallback { width: 100%; min-height: 125px; font: inherit; }
+  #print-view { display: none; }
+  @media (max-width: 650px) {
+    main { padding: 24px 12px 36px; gap: 19px; }
+    .summary { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .plans { grid-template-columns: minmax(0,1fr); }
+    .row { grid-template-columns: 19px minmax(0,1fr) 5cm; gap: 8px; padding: 8px 9px; }
+    .columns { display: none; }
+    .row > input[type="checkbox"] { grid-column: 1; grid-row: 1; }
+    .row .equipment-shot { grid-column: 3; grid-row: 1 / 5; }
+    .name, .price, .quantity, .amount { grid-column: 2; }
+    .name { grid-row: 1; }
+    .quantity { grid-row: 2; }
+    .price { grid-row: 3; }
+    .amount { grid-row: 4; text-align: left; }
+    .field { justify-content: flex-start; }
+    .tile { padding: 9px 10px; }
+    .row.work-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 5px 12px; }
+  }
+  @media (max-width: 420px) {
+    .row .equipment-shot { grid-row: 2 / 5; }
+    .name { grid-column: 2 / 4; }
+    .quantity { grid-row: 2; }
+    .price { grid-row: 3; }
+    .amount { grid-row: 4; }
+  }
+  @media print {
+    @page { margin: 13mm; }
+    body { color: #111; background: #fff; font-size: 10pt; }
+    main { display: none; }
+    #print-view { display: block; }
+    #print-view h1 { font-size: 17pt; margin-bottom: 8px; }
+    #print-view table { border-collapse: collapse; width: 100%; margin: 9px 0; }
+    #print-view thead { display: table-header-group; }
+    #print-view tr { break-inside: avoid; }
+    #print-view th, #print-view td { text-align: left; border: 1px solid #aaa; padding: 4px 6px; }
+    #print-view .numeric { text-align: right; white-space: nowrap; }
+    #print-view .equipment-shot { border: 0; border-radius: 0; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Смета оборудования склада</h1>
+    <p class="muted">2 000 м² · 29 рабочих мест</p>
+    <p class="note">Цены связаны с моделями и источниками. «Оценка» — бюджетный ориентир. Монтаж и настройка по умолчанию вместе составляют треть стоимости позиции.</p>
+  </header>
+  <section class="gallery" aria-labelledby="gallery-heading" aria-roledescription="карусель" id="warehouse-gallery">
+    <h2 id="gallery-heading">Скриншоты склада</h2>
+    <button class="gallery-frame" id="gallery-frame" type="button" aria-label="Следующий скриншот">
+      <img id="gallery-image" src="images/main.png" alt="Общий вид склада в Blender" decoding="async">
+    </button>
+    <div class="gallery-controls">
+      <p id="gallery-caption" class="muted" aria-live="polite">1 / 8 · Общий вид склада</p>
+      <div class="gallery-nav">
+        <button type="button" id="gallery-previous" aria-label="Предыдущий скриншот">←</button>
+        <div class="gallery-dots" id="gallery-dots" role="group" aria-label="Выбор скриншота"></div>
+        <button type="button" id="gallery-next" aria-label="Следующий скриншот">→</button>
+      </div>
+    </div>
+  </section>
+  <section aria-labelledby="plans-heading">
+    <h2 id="plans-heading">Планы склада</h2>
+    <div class="plans">
+      <a class="plan" href="warehouse-workstations.svg" target="_blank" rel="noopener">
+        <img src="warehouse-workstations.svg" alt="Нумерация рабочих мест на плане склада" width="1060" height="1015">
+        <span>Рабочие места · открыть SVG</span>
+      </a>
+      <a class="plan" href="warehouse-device-points.svg" target="_blank" rel="noopener">
+        <img src="warehouse-device-points.svg" alt="Точки оборудования на плане склада" width="1060" height="1015">
+        <span>Точки оборудования · открыть SVG</span>
+      </a>
+    </div>
+  </section>
+  <section aria-label="Итоги сметы">
+    <div class="summary">
+      <div class="tile main"><span>Итого</span><strong id="grand">0 ₽</strong></div>
+      <div class="tile"><span>Оборудование</span><strong id="equipment">0 ₽</strong></div>
+      <div class="tile"><span>Кабель и короба</span><strong id="materials">0 ₽</strong></div>
+      <div class="tile"><span>Комплектующие</span><strong id="accessories">0 ₽</strong></div>
+      <div class="tile"><span>Монтаж и настройка</span><strong id="labor">0 ₽</strong></div>
+    </div>
+    <p id="estimate-status" class="status" aria-live="polite"></p>
+  </section>
+  <div id="groups"></div>
+  <section aria-labelledby="payment-heading">
+    <h2 id="payment-heading">График оплаты</h2>
+    <div class="payment">
+      <div class="tile"><label class="percent">Аванс <input id="advance-percent" type="text" inputmode="decimal" value="0" aria-label="Аванс в процентах"><span>%</span></label></div>
+      <div class="tile"><span>Сумма аванса</span><strong id="advance">0 ₽</strong></div>
+      <div class="tile"><span>Остаток</span><strong id="balance">0 ₽</strong></div>
+    </div>
+  </section>
+  <section aria-label="Экспорт сметы">
+    <div class="actions">
+      <button id="print-button" type="button">Печать / PDF</button>
+      <button id="copy-button" type="button">Скопировать текст</button>
+    </div>
+    <p id="copy-status" class="status" aria-live="polite"></p>
+    <textarea id="copy-fallback" readonly hidden aria-label="Текст сметы для копирования"></textarea>
+  </section>
+</main>
+<div id="print-view"></div>
+<script>
+"use strict";
+
+const groups = [
+  { name: "Рабочие места", category: "equipment", items: [
+    ["pc", "Рабочий ПК для Office и 1С", 29, "шт.", "DEXP Atlas H563 · Core i5-12400 · 32 ГБ · SSD 1 ТБ · без ОС"],
+    ["monitor", "Монитор 23,8″ IPS", 41, "шт.", "DEXP DF24N1 · HDMI и VGA"],
+    ["peripherals", "Клавиатура и мышь", 29, "компл.", "Проводные клавиатура DEXP и мышь Aceline"],
+  ] },
+  { name: "Печать и маркировка", category: "equipment", items: [
+    ["mfp", "Офисное МФУ", 2], ["printer", "Принтер на выдаче", 2],
+    ["label", "Этикеточный принтер", 13], ["scanner", "Сканер штрихкодов", 13],
+    ["stand", "Подставка для сканера", 13],
+  ] },
+  { name: "Сеть и видеонаблюдение", category: "equipment", items: [
+    ["wifi", "Потолочная точка Wi-Fi", 12],
+    ["camera", "IP-камера PoE", 74, "шт.", "Розничный ориентир · Hikvision DS-2CD2043G2-IU 2,8 мм"],
+    ["corner-camera", "Угловая IP-камера PoE", 8, "шт.", "Hikvision DS-2CD2T47G2P-LSU/SL · горизонтальная панорама 180°"],
+    ["wall-rack", "Настенный коммутационный шкаф", 6], ["server-rack", "Центральный шкаф 19″", 1, "шт.", "24U, глубина 1 000 мм"],
+    ["poe", "24-портовый PoE-коммутатор", 7, "шт.", "TP-Link TL-SG3428MP · 384 Вт"],
+    ["core", "Центральный коммутатор", 1, "шт.", "TP-Link TL-SX3008F · 8 портов SFP+"],
+    ["gateway", "Проводной маршрутизатор", 1, "шт.", "TP-Link ER605"],
+    ["server", "Стоечный сервер для 1С", 1, "шт.", "Пример · 1U X-Com, Xeon, 64 ГБ ECC. SSD учтены отдельно."],
+    ["video", "Стоечный сервер видеозаписи", 1, "шт.", "Пример · Supermicro 2U 12 LFF, Xeon, 64 ГБ ECC, RAID, системные SSD. Диски архива отдельно."],
+  ] },
+  { name: "Дополнительное оборудование по P3", category: "equipment", optional: true, items: [
+    ["reserve-router", "Резервный маршрутизатор", 1],
+    ["non-poe", "Коммутатор без PoE", 1],
+    ["small-poe", "Малый PoE-коммутатор", 1],
+    ["nvr", "Видеорегистратор для отдельного участка", 1],
+    ["nvr-disk", "Диск для отдельного видеорегистратора", 1],
+  ] },
+  { name: "Кабель и короба", category: "materials", items: [
+    ["cat6", "Внутренний медный Cat 6 · бухта 305 м", 8, "бухта", "118 линий · 2 096,92 м по модели · 2 440 м в бухтах"],
+    ["outdoor-cat6", "Наружный медный Cat 6 · бухта 305 м", 1, "бухта", "22 линии к наружным камерам · 252,41 м по модели"],
+    ["fiber", "Одномодовый оптический кабель OS2", 335, "м", "6 двухволоконных линий · 290,82 м по модели · запас 15%"],
+    ["conduit", "Настенный кабельный короб", 367.67, "м", "20 участков · метраж по модели"],
+    ["conduit-parts", "Крышки, углы, соединители и крепёж коробов", 1, "компл.", "Комплект по 20 участкам · крышки считать отдельно, если их нет в поставке коробов"],
+  ] },
+  { name: "Материалы для локальных подводов по P3", category: "materials", optional: true, items: [
+    ["small-conduit", "Кабель-канал для локального подвода", 2, "м"],
+    ["channel-connector", "Соединители для канала 25×16", 1, "уп."],
+    ["channel-cap", "Заглушки для канала 25×16", 1, "уп."],
+    ["corrugation", "Гофра для одиночной линии", 1, "бухта"],
+    ["corrugation-clip", "Клипса для гофры", 40],
+  ] },
+  { name: "Оконцевание меди", category: "accessories", items: [
+    ["patch-panel", "Патч-панель Cat 6 на 24 порта", 7, "шт.", "По одной на шкаф · 168 портов на 140 линий"],
+    ["network-socket", "Однопортовая розетка RJ45 Cat 6 в сборе", 46, "шт.", "29 ПК и 17 сетевых принтеров и МФУ"],
+    ["rj45-plug", "Вилка RJ45 Cat 6 для одножильного кабеля", 104, "шт.", "94 прямых подключения PoE и 10 запасных"],
+    ["rack-patch-cord", "Медный патч-корд Cat 6 для шкафа", 140],
+    ["desk-patch-cord", "Медный патч-корд Cat 6 для рабочего места или принтера", 46],
+    ["outdoor-termination", "Герметичный ввод или коробка камеры", 22, "шт.", "Уточнить комплект поставки наружных камер"],
+    ["cable-labels", "Маркировка кабеля и портов, стяжки и крепёж", 1, "компл."],
+  ] },
+  { name: "Комплектующие оптики", category: "accessories", items: [
+    ["optical-transceiver", "Оптический модуль SFP / SFP+", 12, "шт.", "По два на магистраль · тип и скорость согласовать с коммутаторами"],
+    ["fiber-cross", "Оптический кросс или бокс", 7, "шт.", "Центральный на 6 дуплексных линий, шесть удалённых по одной"],
+    ["fiber-adapter", "Дуплексный адаптер LC/UPC", 12, "шт.", "Если адаптеры не входят в комплектацию кроссов"],
+    ["fiber-pigtail", "Пигтейл одномодовый LC/UPC", 24, "шт.", "По одному на каждое волокно с обоих концов"],
+    ["fiber-patch-cord", "Оптический патч-корд OS2 LC/UPC–LC/UPC, duplex", 12],
+    ["central-sfp", "Модули SFP для соединения коммутаторов в серверной", 2],
+    ["central-optical-cord", "Оптический патч-корд между коммутаторами в серверной", 1],
+    ["fiber-protection", "Гильзы защиты сварки и кассеты", 1, "компл.", "На 24 сварных соединения · учесть комплектацию кроссов"],
+  ] },
+  { name: "Серверная и питание шкафов", category: "accessories", items: [
+    ["work-disks", "Серверный SSD 960 ГБ для 1С", 2, "шт.", "Два диска под зеркало RAID 1."],
+    ["video-disks", "Серверный HDD 16 ТБ для видеоархива", 10, "шт.", "Seagate Exos или аналог · 160 ТБ до RAID, около 128 ТБ номинально после RAID 6"],
+    ["rails", "Комплект направляющих для сервера", 2, "компл.", "По одному на сервер · проверить комплектность"],
+    ["pdu", "Стоечный блок розеток PDU", 7, "шт.", "По одному на шкаф · тип розеток подобрать под питание оборудования"],
+    ["ups-core", "ИБП серверной", 1, "шт.", "Мощность по нагрузке серверов, массива и коммутаторов"],
+    ["ups-access", "ИБП распределительного шкафа", 6, "шт.", "Расчётный вариант по одному на шкаф · согласовать мощность PoE и время работы"],
+    ["rack-accessories", "Организаторы, полки, крепёж и шнуры питания шкафов", 1, "компл.", "Учитывать то, что не входит в поставку оборудования"],
+    ["central-lan-cords", "Медные патч-корды для серверов и маршрутизатора", 3],
+    ["hdmi", "Кабель HDMI для монитора", 29, "шт.", "Проверить комплект поставки мониторов"],
+    ["dp-hdmi", "Кабель DisplayPort → HDMI для второго монитора", 12, "шт.", "По одному для 12 офисных рабочих мест"],
+  ] },
+];
+const dnsRetail = {
+  pc: [79999, "https://www.dns-shop.ru/product/analog/25b764b4b485d582/pk-dexp-atlas-h563/"],
+  monitor: [7799, "https://www.dns-shop.ru/product/51415069906ee810/238-monitor-dexp-df24n1-belyj/"],
+  keyboard: [799, "https://www.dns-shop.ru/catalog/recipe/83e20ef6132de147/klaviatury/"],
+  mouse: [299, "https://www.dns-shop.ru/catalog/recipe/64a9a09207cc6553/ofisnye/?page=5"],
+  mfp: [22799, "https://www.dns-shop.ru/catalog/recipe/1ca4aa54be72b2ff/lazernye-mfu-pantum-dla-doma/"],
+  printer: [9499, "https://www.dns-shop.ru/catalog/recipe/717d6786e74c5c81/lazernye-printery-pantum/"],
+  label: [18999, "https://www.dns-shop.ru/catalog/recipe/f05d65b197a6314c/ot-seti/"],
+  scanner: [5199, "https://www.dns-shop.ru/catalog/recipe/fdf2f10a7380f94c/cernye/"],
+  wifi: [9999, "https://www.dns-shop.ru/product/accessories/62fad089bf682eb1/wi-fi-router-tp-link-archer-c64/fi-17a9b94f16404e77/"],
+  camera: [9999, "https://www.dns-shop.ru/catalog/recipe/ecae9099a6bea9f1/hikvision/?page=1"],
+  "wall-rack": [11599, "https://www.dns-shop.ru/catalog/recipe/2ed0878ebb951194/kommutacionnye-9u/"],
+  cat6: [11599, "https://www.dns-shop.ru/catalog/recipe/11bfa78618743009/mednye/"],
+};
+const budgetPrices = {
+  "stand": 950,
+  "corner-camera": 19000,
+  "server-rack": 65000,
+  "poe": 70895.21,
+  "core": 38883.42,
+  "server": 420000,
+  "video": 380000,
+  "outdoor-cat6": 16500,
+  "fiber": 80,
+  "conduit": 900,
+  "conduit-parts": 35000,
+  "patch-panel": 4500,
+  "network-socket": 850,
+  "rj45-plug": 90,
+  "rack-patch-cord": 360,
+  "desk-patch-cord": 590,
+  "outdoor-termination": 950,
+  "cable-labels": 12000,
+  "optical-transceiver": 3100,
+  "fiber-cross": 5000,
+  "fiber-adapter": 250,
+  "fiber-pigtail": 280,
+  "fiber-patch-cord": 650,
+  "fiber-protection": 2500,
+  "work-disks": 36000,
+  "video-disks": 71000,
+  "rails": 15000,
+  "pdu": 3900,
+  "ups-core": 155000,
+  "ups-access": 44000,
+  "rack-accessories": 22000,
+  "hdmi": 450,
+  "dp-hdmi": 850,
+  "central-sfp": 3100,
+  "central-optical-cord": 650,
+  "central-lan-cords": 360,
+  "gateway": 8000,
+};
+const budgetReferences = {
+  "corner-camera": "https://www.dssl.ru/products/ds-2cd2t47g2p-lsu-sl-c-2-8-ip-kamera/",
+  poe: "https://for-it.ru/category/F040403?catId=V03",
+  core: "https://for-it.ru/category/F040403?catId=V03",
+  server: "https://www.xcom.ru/products/server_equipment/",
+  video: "https://sibrs.ru/server-supermicro-6029u-e1cr4",
+  "video-disks": "https://podlovi.ru/catalog/storage/s/capacity-16-tb/",
+};
+const priceOverrides = { pc: 50000, mfp: 50000, printer: 25000 };
+const marketPrices = {
+  "corner-camera": [18879.60, "https://hikvision.nt-rt.ru/files/price/docs/HIKVISION%20Price-list.pdf#page=155", "Прайс Hikvision"],
+  poe: [70895.21, "https://for-it.ru/category/F040403?catId=V03", "FOR-IT"],
+  core: [38883.42, "https://for-it.ru/category/F040403?catId=V03", "FOR-IT"],
+  "video-disks": [72299, "https://podlovi.ru/m/16-tb-zhestkiy-disk-seagate-exos-x16-st16000nm001g-ST16000NM001G/", "Розница DNS · Магнитогорск"],
+};
+const p3Catalog = {
+  "PC-B": ["ZVK Office Ryzen 7 5700G / 32GB / 1TB, без ОС",71290,"https://zvk.ru/catalog/kompyuternoe-oborudovanie/kompyutery/ofisnye-kompyutery/zvk-office-amd-ryzen-7-5700g-32gb-1tb-free/"],
+  "KBD": ["Logitech MK120, проводной комплект",2420,"https://www.citilink.ru/product/komplekt-klaviatura-mysh-logitech-mk120-usb-provodnoi-chernyi-920-0025-567086/"],
+  "MFP-B": ["Pantum M6557NW, ч/б A4, Ethernet/Wi-Fi, ADF, 22 стр/мин",30110,"https://formulatv.ru/catalog/kompyuteri/printeri/pantum-m6557nw.html"],
+  "RTR-B": ["MikroTik hEX S RB760iGS",8493,"https://flashcom.ru/market/marshrutizatori/242526-Marshrutizator_MikroTik_RB760iGS_hEX_S"],
+  "RTR-H": ["MikroTik RB5009UG+S+IN",27690,"https://digitalmsk.ru/products/marshrutizator-mikrotik-rb5009ug-s-in"],
+  "SW-N": ["TP-Link TL-SG108, 8 × Gigabit",2776,"https://www.tinko.ru/catalog/product/262023/"],
+  "SW-24": ["D-Link DGS-1024D, 24 × Gigabit",8298,"https://www.tinko.ru/catalog/product/352767/"],
+  "SW-P": ["TP-Link TL-SG2008P, 8 портов, 4 PoE+",15421,"https://goldbyte.ru/kommutatory-tp-link-upravlaemye/32812-kommutator-tp-link-tl-sg2008p.html"],
+  "AP-B": ["TP-Link EAP650",15949,"https://www.citilink.ru/catalog/tochki-dostupa--wi-fi-6-tdstp/"],
+  "CAM-B": ["Hikvision DS-2CD1043G2-LIU, 4MP",6276,"https://www.tinko.ru/catalog/product/353276/"],
+  "NVR-16P": ["Hikvision DS-7616NXI-K2/16P(D), 16 PoE",25819,"https://www.tinko.ru/catalog/product/354061/"],
+  "NVR-H": ["Hikvision DS-7732NI-M4, 32 канала",89272,"https://asdtd.ru/catalog/sistemy_videonablyudeniya/videoregistratory/ds_7732ni_m4/"],
+  "HDD-4": ["WD Purple 4TB WD43PURZ",21299,"https://electrical.ru/product/822716-zhestkiy-disk-3-5-4-tb-purple-sataiii-5400-ob-min-256-mb-4430802"],
+  "HDD-8": ["WD Purple 8TB WD85PURZ",43784,"https://www.kns.ru/catalog/komplektuyuschie/zhestkie-diski/wd/_primenenie_dlya-sistem-videonablyudeniya/"],
+  "UPS-LI": ["ITK ELECTRA ET 1500VA / 900W",17500,"https://lifebook-shop.ru/catalog/ups/eet_1500va_1_002/"],
+  "CABLE": ["DKC U/UTP Cat6 RN6UUA01WH",269,"https://electrical.ru/product/44953-vitaya-para-uutp-4-pary-cat-6-nga-hf-buhta-belyy-305m-4465516"],
+  "CHANNEL": ["IEK 25×16, 2 м",49.9,"https://electrical.ru/catalog/256-kabel-kanaly"],
+  "CHANNEL-CONN": ["IEK 25×16, упаковка 4 шт",143.46,"https://luis.ru/p/158352"],
+  "CHANNEL-END": ["IEK 25×16, упаковка 4 шт",83.86,"https://www.elcn.ru/catalog/product/59448/"],
+  "CONDUIT": ["IEK ELASTA PVC 16 мм с протяжкой, бухта 25 м",792.5,"https://www.elcn.ru/catalog/product/59351/"],
+  "CLIP": ["Клипса D16",1.41,"https://www.gc-intersoft.ru/catalog/truby_gofrirovannye_pvkh_i_klipsy/klipsa_dlya_trub_d16_mm/"],
+};
+const p3Base = {
+  "reserve-router": ["RTR-B"], "non-poe": ["SW-N"],
+  "small-poe": ["SW-P", "Четыре порта PoE+ · для локальной группы устройств."],
+  nvr: ["NVR-16P", "До 16 камер · для отдельного участка склада."],
+  "nvr-disk": ["HDD-4", "Для отдельного регистратора · основной видеоархив остаётся в смете."],
+  "small-conduit": ["CHANNEL", "Для локальных подводов · цена за метр, продажа отрезками по 2 м."],
+  "channel-connector": ["CHANNEL-CONN", "По 4 штуки в упаковке. Учитывайте отдельно при необходимости."],
+  "channel-cap": ["CHANNEL-END", "По 4 штуки в упаковке. Учитывайте отдельно при необходимости."],
+  corrugation: ["CONDUIT", "25 м в бухте · для одного кабеля."],
+  "corrugation-clip": ["CLIP", "40 шт. для 20 м подвода по расчётному шагу из P3."],
+};
+const baseVariantNames = {
+  pc: "DEXP Atlas H563", peripherals: "Клавиатура и мышь по отдельности",
+  mfp: "Pantum M6550NW", gateway: "TP-Link ER605", wifi: "TP-Link EAP610",
+  camera: "Hikvision DS-2CD2043G2-IU", cat6: "DEXP · бухта 305 м",
+  "ups-access": "ИБП по смете склада",
+};
+const p3Alternative = {
+  pc: ["PC-B"], peripherals: ["KBD"], mfp: ["MFP-B"], gateway: ["RTR-B"],
+  wifi: ["AP-B", "Для существующей сети Omada."], camera: ["CAM-B", "PoE, IP67 · вариант для 74 обычных камер."],
+  cat6: ["CABLE", "За метр. В таблице P3 указан остаток 38 м · требуется подтвердить всю партию.", 2412, "м"],
+  "ups-access": ["UPS-LI", "900 Вт · время работы зависит от фактической нагрузки шкафа."],
+  "reserve-router": ["RTR-H"], "non-poe": ["SW-24"], nvr: ["NVR-H", "До 32 камер · для отдельного участка склада."],
+  "nvr-disk": ["HDD-8", "Для отдельного регистратора · основной видеоархив остаётся в смете."],
+};
+const imageTiles = [
+  [
+    ["pc"], ["monitor"], ["peripherals"], [],
+    ["mfp"], ["printer"], ["label"], ["scanner"],
+    ["stand"], ["wifi"], ["camera"], ["corner-camera"],
+    ["wall-rack"], ["server-rack"], ["poe", "non-poe", "small-poe"], ["core"],
+  ],
+  [
+    ["gateway", "reserve-router"], ["server"], ["video", "nvr"], ["video-disks", "nvr-disk"],
+    ["work-disks"], ["ups-core", "ups-access"], ["pdu"], ["rails"],
+    ["cat6"], ["fiber"], ["conduit", "small-conduit", "corrugation"], ["patch-panel"],
+    [], [], ["optical-transceiver", "central-sfp"], [],
+  ],
+  [
+    ["outdoor-termination"], ["fiber-cross"], ["hdmi"], ["dp-hdmi"],
+    ["cable-labels", "corrugation-clip"], [], ["fiber-adapter"], ["fiber-pigtail"],
+    ["fiber-protection"], ["outdoor-cat6"], ["network-socket"], ["rj45-plug"],
+    ["rack-patch-cord", "desk-patch-cord", "central-lan-cords"],
+    ["conduit-parts", "channel-connector", "channel-cap"], ["fiber-patch-cord", "central-optical-cord"], ["rack-accessories"],
+  ],
+];
+const imageLocation = new Map(imageTiles.flatMap((sheet, index) =>
+  sheet.flatMap((items, tile) => items.map(id => [id, { index, tile }]))));
+const alternativeTiles = new Map([
+  ["pc", 0], ["peripherals", 1], ["mfp", 2], ["gateway", 3],
+  ["wifi", 4], ["camera", 5], ["cat6", 6], ["ups-access", 7],
+  ["reserve-router", 8], ["non-poe", 9], ["nvr", 10], ["nvr-disk", 11],
+]);
+const p3DefaultTiles = new Map([["nvr", 12], ["nvr-disk", 13], ["small-poe", 14], ["small-conduit", 15]]);
+const key = "tsr-warehouse-estimate-v7";
+const get = id => document.getElementById(id);
+const format = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 2 });
+const money = kopecks => format.format(kopecks / 100) + " ₽";
+const entries = [];
+const payment = get("advance-percent");
+let saved = {};
+let legacy;
+let legacyVersion = 0;
+try {
+  saved = JSON.parse(localStorage.getItem(key)) || {};
+  if (!saved.items) {
+    for (const version of [6, 5, 4, 3, 2, 1]) {
+      legacy = JSON.parse(localStorage.getItem("tsr-warehouse-estimate-v" + version));
+      if (legacy?.items) {
+        legacyVersion = version;
+        break;
+      }
+    }
+  }
+} catch { /* Local storage is optional. */ }
+if (legacy && typeof legacy.advance === "string") payment.value = legacy.advance;
+if (typeof saved.advance === "string") payment.value = saved.advance;
+
+function node(tag, className, text) {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  if (text !== undefined) element.textContent = text;
+  return element;
+}
+
+function equipmentImage(id, name, variant = 0) {
+  const tile = (variant === 1 ? alternativeTiles : p3DefaultTiles).get(id);
+  const position = tile === undefined ? imageLocation.get(id) : { index: 3, tile };
+  const frame = node("div", "equipment-shot");
+  frame.style.setProperty("--asset-column", position.tile % 4);
+  frame.style.setProperty("--asset-row", Math.floor(position.tile / 4));
+  const image = node("img");
+  image.src = "images/warehouse-equipment-" + (position.index + 1) + ".png";
+  image.alt = "Иллюстрация оборудования · " + name;
+  image.decoding = "async";
+  frame.append(image);
+  return frame;
+}
+
+function field(title, unit, value, type, moneyField = false) {
+  const label = node("label", "field " + type);
+  const input = node("input");
+  input.type = "text";
+  input.inputMode = moneyField || unit === "м" ? "decimal" : "numeric";
+  input.setAttribute("aria-label", title);
+  input.value = value;
+  if (moneyField) input.placeholder = "—";
+  label.append(input, node("span", "unit", unit));
+  return { label, input };
+}
+
+function p3Offer([code, note, quantity, unit], defaults) {
+  const [model, price, link] = p3Catalog[code];
+  return { model, price, link, note, quantity: quantity ?? defaults.quantity, unit: unit ?? defaults.unit, source: "P3" };
+}
+
+function makeLaborRow(label) {
+  const row = node("div", "row work-row");
+  const quantity = node("span", "numeric");
+  const rate = node("span", "numeric");
+  const amount = node("output", "numeric");
+  row.append(node("span"), node("span", "name", label), quantity, rate, amount, node("span"));
+  return { row, label, quantity, rate, amount };
+}
+
+function laborRates(id, price) {
+  const total = Math.round(price / 3);
+  const standardMount = Math.round(price / 6);
+  const setup = total - standardMount;
+  if (id === "pc") return [250000, 250000];
+  if (id === "wall-rack") return [300000, setup];
+  if (id === "server" || id === "video") return [Math.round(price / 2), setup];
+  return [standardMount, setup];
+}
+
+for (const group of groups) {
+  const section = node("section");
+  const heading = node("div", "section-title");
+  group.output = node("output", "numeric");
+  heading.append(node("h2", "", group.name), group.output);
+  const list = node("div", "list");
+  const columns = node("div", "row columns");
+  columns.setAttribute("aria-hidden", "true");
+  ["", "Позиция", "Количество", "Цена / ед.", "Сумма", "Фото"].forEach((label, index) => {
+    columns.append(node("span", index === 5 ? "photo-heading" : index > 1 ? "numeric" : "", label));
+  });
+  list.append(columns);
+  for (const [id, name, initial, unit = "шт.", note] of group.items) {
+    const sameUnits = !["video-disks", "work-disks"].includes(id)
+      && (legacyVersion >= 3 || id !== "cat6") && (legacyVersion >= 2 || id !== "camera");
+    const override = priceOverrides[id];
+    const old = sameUnits && override === undefined && legacy?.items?.[id];
+    const previous = saved.items?.[id] ?? (old ? { ...old, price: old.price || undefined } : undefined);
+    const retail = dnsRetail[id];
+    const budget = budgetPrices[id];
+    const market = marketPrices[id];
+    const row = node("div", "row");
+    row.dataset.item = id;
+    const include = node("input");
+    include.id = "include-" + id;
+    include.type = "checkbox";
+    include.checked = typeof previous?.on === "boolean" ? previous.on : !group.optional;
+    const nameCell = node("div", "name");
+    const nameLabel = node("label", "", name);
+    nameLabel.id = "name-" + id;
+    nameLabel.htmlFor = include.id;
+    include.setAttribute("aria-labelledby", nameLabel.id);
+    nameCell.append(nameLabel);
+    const defaults = { quantity: initial, unit };
+    const base = p3Base[id] ? p3Offer(p3Base[id], defaults) : {
+      ...defaults, model: baseVariantNames[id],
+      price: id === "peripherals" ? dnsRetail.keyboard[0] + dnsRetail.mouse[0] : override ?? market?.[0] ?? retail?.[0] ?? budget,
+      link: market?.[1] ?? retail?.[1] ?? budgetReferences[id],
+      source: market?.[2] ?? (retail ? (override === undefined ? "DNS" : "Модель DNS") : budget ? "Оценка" : ""),
+      note,
+    };
+    const offers = p3Alternative[id] ? [base, p3Offer(p3Alternative[id], defaults)] : [base];
+    let variant = offers[previous?.variant] ? previous.variant : 0;
+    const drafts = Array.from({ length: offers.length }, (_, index) => {
+      const draft = previous?.drafts?.[index] ?? (index === variant ? previous : undefined);
+      if (index === 0 && market && !saved.items?.[id] && draft?.price) {
+        const oldRate = Number(draft.price.replace(/\s/g, "").replace(",", "."));
+        if (oldRate === budget) return { quantity: draft.quantity };
+      }
+      return draft;
+    });
+    const sourceBox = node("span");
+    const detail = node("small", "note");
+    const quantity = field("Количество · " + name, unit, "", "quantity");
+    const price = field("Цена за единицу · " + name, "₽", "", "price", true);
+    const output = node("output", "numeric amount");
+    const work = [makeLaborRow("Монтаж"), makeLaborRow("Настройка")];
+    const entry = { id, row, name, unit, group, include, quantity: quantity.input, price: price.input, output,
+      variant, drafts, model: "", work };
+    let photo;
+    function showOffer() {
+      const offer = offers[variant];
+      const draft = drafts[variant];
+      entry.variant = variant;
+      entry.unit = offer.unit;
+      entry.model = offers.length > 1 || p3Base[id] ? offer.model : "";
+      const nextPhoto = equipmentImage(id, entry.model || name, variant);
+      if (photo) photo.replaceWith(nextPhoto);
+      photo = nextPhoto;
+      quantity.label.lastElementChild.textContent = offer.unit;
+      quantity.input.inputMode = offer.unit === "м" ? "decimal" : "numeric";
+      quantity.input.value = typeof draft?.quantity === "string" ? draft.quantity : format.format(offer.quantity);
+      price.input.value = typeof draft?.price === "string" ? draft.price : format.format(offer.price);
+      detail.textContent = [p3Base[id] && offers.length === 1 ? offer.model : "", offer.note].filter(Boolean).join(" · ");
+      sourceBox.replaceChildren();
+      if (offer.source) {
+        const source = node(offer.link ? "a" : "span", "note source", offer.source);
+        if (offer.link) {
+          source.href = offer.link;
+          source.target = "_blank";
+          source.rel = "noopener noreferrer";
+        }
+        sourceBox.append(source);
+      }
+    }
+    if (offers.length === 2) {
+      const selector = node("select", "variant");
+      selector.setAttribute("aria-label", "Вариант · " + name);
+      offers.forEach((offer, index) => {
+        const option = node("option", "", offer.model + " · " + money(Math.round(offer.price * 100)));
+        option.value = String(index);
+        selector.append(option);
+      });
+      selector.value = String(variant);
+      selector.addEventListener("change", () => {
+        drafts[variant] = { quantity: quantity.input.value, price: price.input.value };
+        const next = Number(selector.value);
+        if (offers[variant].unit === offers[next].unit) {
+          drafts[next] = { ...drafts[next], quantity: quantity.input.value };
+        }
+        variant = next;
+        showOffer();
+        update();
+      });
+      nameCell.append(selector);
+    }
+    nameCell.append(sourceBox, detail);
+    showOffer();
+    row.append(include, nameCell, quantity.label, price.label, output, photo);
+    list.append(row, ...work.map(item => item.row));
+    entries.push(entry);
+  }
+  section.append(heading, list);
+  get("groups").append(section);
+}
+
+function parse(input, decimal, max) {
+  const raw = input.value.replace(/\s/g, "").replace(",", ".");
+  const value = Number(raw);
+  const pattern = decimal ? /^\d+(?:\.\d{1,2})?$/ : /^\d+$/;
+  const valid = !raw || (pattern.test(raw) && value <= max);
+  input.toggleAttribute("aria-invalid", !valid);
+  if (!valid) input.setAttribute("aria-invalid", "true");
+  return { value: valid ? value : 0, valid, empty: !raw };
+}
+
+function calculate() {
+  const totals = { equipment: 0, materials: 0, accessories: 0, labor: 0 };
+  const subtotals = new Map(groups.map(group => [group, 0]));
+  const selected = [];
+  let missing = 0;
+  let invalid = 0;
+  for (const entry of entries) {
+    const on = entry.include.checked;
+    entry.row.dataset.on = on;
+    entry.quantity.disabled = !on;
+    entry.price.disabled = !on;
+    entry.output.textContent = "—";
+    for (const work of entry.work) {
+      work.quantity.textContent = work.rate.textContent = work.amount.textContent = "—";
+    }
+    if (!on) continue;
+    const quantity = parse(entry.quantity, entry.unit === "м", 100000);
+    const price = parse(entry.price, true, 10000000);
+    const valid = quantity.valid && !quantity.empty && price.valid;
+    const priced = valid && !price.empty;
+    const unitPrice = Math.round(price.value * 100);
+    const sum = priced ? Math.round(quantity.value * unitPrice) : 0;
+    if (priced) entry.output.textContent = money(sum);
+    if (!valid) invalid++;
+    else if (!priced && quantity.value > 0) missing++;
+    totals[entry.group.category] += sum;
+    const rates = laborRates(entry.id, unitPrice);
+    let laborTotal = 0;
+    const work = entry.work.map((item, index) => {
+      const rate = rates[index];
+      const cost = priced ? Math.round(quantity.value * rate) : 0;
+      if (priced) {
+        item.quantity.textContent = format.format(quantity.value) + " " + entry.unit;
+        item.rate.textContent = money(rate);
+        item.amount.textContent = money(cost);
+      }
+      laborTotal += cost;
+      return [item.label, item.quantity.textContent, item.rate.textContent, item.amount.textContent];
+    });
+    totals.labor += laborTotal;
+    subtotals.set(entry.group, subtotals.get(entry.group) + sum + laborTotal);
+    selected.push({ group: entry.group, id: entry.id, variant: entry.variant, work, columns: [
+      entry.model ? entry.name + " · " + entry.model : entry.name,
+      quantity.valid && !quantity.empty ? format.format(quantity.value) + " " + entry.unit : "Уточнить",
+      price.valid ? (price.empty ? "Без цены" : money(unitPrice)) : "Уточнить",
+      priced ? money(sum) : "—",
+    ] });
+  }
+  for (const [group, value] of subtotals) group.output.textContent = money(value);
+  for (const [id, value] of Object.entries(totals)) get(id).textContent = money(value);
+  const total = Object.values(totals).reduce((sum, value) => sum + value, 0);
+  const percent = parse(payment, true, 100);
+  const advance = Math.round(total * percent.value / 100);
+  get("grand").textContent = money(total);
+  get("advance").textContent = percent.valid ? money(advance) : "—";
+  get("balance").textContent = percent.valid ? money(total - advance) : "—";
+  const notes = [];
+  if (missing) notes.push("Выбрано без цены · " + missing);
+  if (invalid) notes.push("Проверьте количество или цену · " + invalid);
+  if (!percent.valid) notes.push("Аванс должен быть от 0 до 100%");
+  const status = get("estimate-status");
+  status.textContent = notes.length ? notes.join(" · ") : "Все выбранные позиции учтены";
+  status.dataset.incomplete = Boolean(notes.length);
+  const footer = ["Итого · " + money(total)];
+  if (percent.valid) footer.push("Аванс " + format.format(percent.value) + "% · " + money(advance),
+    "Остаток · " + money(total - advance));
+  return { selected, footer, notes };
+}
+
+function update() {
+  calculate();
+  const items = Object.fromEntries(entries.map(entry => {
+    entry.drafts[entry.variant] = { quantity: entry.quantity.value, price: entry.price.value };
+    return [entry.id, { on: entry.include.checked, variant: entry.variant, drafts: entry.drafts }];
+  }));
+  try { localStorage.setItem(key, JSON.stringify({ items, advance: payment.value })); } catch { /* Storage is optional. */ }
+}
+get("groups").addEventListener("input", event => {
+  if (event.target.tagName === "INPUT") update();
+});
+payment.addEventListener("input", update);
+
+function textEstimate(result) {
+  const lines = ["Смета оборудования склада · 2 000 м²", ""];
+  for (const group of groups) {
+    const rows = result.selected.filter(row => row.group === group);
+    if (!rows.length) continue;
+    lines.push(group.name, ...rows.flatMap(row => [
+      "- " + row.columns.join(" · "), ...row.work.map(columns => "  " + columns.join(" · ")),
+    ]), "");
+  }
+  return [...lines, ...result.footer, ...result.notes].join("\n");
+}
+
+function preparePrint() {
+  const result = calculate();
+  const view = get("print-view");
+  const table = node("table");
+  const head = table.createTHead().insertRow();
+  for (const label of ["Позиция", "Количество", "Цена / ед.", "Сумма", "Фото"]) head.append(node("th", "", label));
+  const body = table.createTBody();
+  for (const group of groups) {
+    const rows = result.selected.filter(row => row.group === group);
+    if (!rows.length) continue;
+    const heading = node("th", "", group.name);
+    heading.colSpan = 5;
+    body.insertRow().append(heading);
+    for (const row of rows) {
+      const tr = body.insertRow();
+      row.columns.forEach((value, index) => tr.append(node("td", index ? "numeric" : "", value)));
+      tr.insertCell().append(equipmentImage(row.id, row.columns[0], row.variant));
+      for (const work of row.work) {
+        const detail = body.insertRow();
+        work.forEach((value, index) => detail.append(node("td", index ? "numeric" : "", value)));
+        detail.insertCell();
+      }
+    }
+  }
+  view.replaceChildren(node("h1", "", "Смета оборудования склада"), node("p", "", "2 000 м² · 29 рабочих мест"), table,
+    ...[...result.footer, ...result.notes].map(value => node("p", "", value)));
+}
+window.addEventListener("beforeprint", preparePrint);
+get("print-button").addEventListener("click", () => { preparePrint(); window.print(); });
+get("copy-button").addEventListener("click", async () => {
+  const text = textEstimate(calculate());
+  const fallback = get("copy-fallback");
+  try {
+    await navigator.clipboard.writeText(text);
+    fallback.hidden = true;
+    get("copy-status").textContent = "Смета скопирована";
+  } catch {
+    fallback.value = text;
+    fallback.hidden = false;
+    fallback.focus();
+    fallback.select();
+    get("copy-status").textContent = "Нажмите Ctrl+C, чтобы скопировать выделенный текст";
+  }
+});
+const screenshots = [
+  ["main.png", "Общий вид склада"],
+  ["2.png", "Кадр 2"],
+  ["3.png", "Кадр 3"],
+  ["4.png", "Кадр 4"],
+  ["warehouse-shipping.png", "Отгрузка"],
+  ["warehouse-receiving.png", "Приёмка"],
+  ["warehouse-showroom.png", "Выдача и шоурум"],
+  ["warehouse-offices.png", "Офисы и серверная"],
+];
+const galleryDots = screenshots.map(([, caption], index) => {
+  const dot = node("button");
+  dot.type = "button";
+  dot.setAttribute("aria-label", caption);
+  dot.addEventListener("click", () => showScreenshot(index));
+  get("gallery-dots").append(dot);
+  return dot;
+});
+let currentScreenshot = 0;
+function showScreenshot(index) {
+  currentScreenshot = (index + screenshots.length) % screenshots.length;
+  const [file, caption] = screenshots[currentScreenshot];
+  const path = "images/" + file;
+  get("gallery-image").src = path;
+  get("gallery-image").alt = caption + " · снимок модели Blender";
+  get("gallery-caption").textContent = (currentScreenshot + 1) + " / " + screenshots.length + " · " + caption;
+  galleryDots.forEach((dot, i) => dot.setAttribute("aria-current", i === currentScreenshot ? "true" : "false"));
+}
+get("gallery-previous").addEventListener("click", () => showScreenshot(currentScreenshot - 1));
+get("gallery-next").addEventListener("click", () => showScreenshot(currentScreenshot + 1));
+get("gallery-frame").addEventListener("click", () => showScreenshot(currentScreenshot + 1));
+get("warehouse-gallery").addEventListener("keydown", event => {
+  if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+    event.preventDefault();
+    showScreenshot(currentScreenshot + (event.key === "ArrowLeft" ? -1 : 1));
+  }
+});
+showScreenshot(0);
+calculate();
+</script>
+</body>
+</html>

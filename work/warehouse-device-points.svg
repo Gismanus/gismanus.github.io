@@ -1,0 +1,618 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="1015" viewBox="0 0 1060 1015" role="img" aria-labelledby="title desc">
+    <title id="title">План точек оборудования</title>
+    <desc id="desc">Склад · 2 000 м² · камеры, Wi‑Fi, шкафы, рабочие места и оргтехника</desc>
+    <style>
+    text { font-family: Segoe UI, Arial, sans-serif; fill: #172c38; }
+    .heading { font-size: 31px; font-weight: 700; }
+    .subtitle { font-size: 15px; fill: #425765; }
+    .dimension { stroke: #5f7481; stroke-width: 1; fill: none; }
+    .dim-label { text-anchor: middle; font-size: 15px; fill: #405867; }
+    .room { font-size: 13px; text-anchor: middle; font-weight: 600; paint-order: stroke; stroke: #fbfcfd; stroke-width: 3px; stroke-linejoin: round; }
+    .outline { fill: #53616b; }
+    .partition { fill: #825d49; }
+    .floor { fill: #edf2f4; }
+    .office { fill: #e5eef9; }
+    .server { fill: #e7e6f1; }
+    .staff { fill: #e3efe8; }
+    .dock { fill: #fbecd9; }
+    .public { fill: #fff4e4; }
+    .showroom { fill: #e6e4f7; }
+    .rack { fill: #d0ddda; stroke: #799390; stroke-width: .6px; }
+    .furniture { fill: #dfcdb9; stroke: #a7896b; stroke-width: .65px; }
+    .step { fill: #e0e6ea; stroke: #84949d; stroke-width: .6px; }
+    .tray { fill: none; stroke: #444b55; stroke-width: 2px; opacity: .63; }
+    .panel { fill: #eff4f6; }
+    .legend { font-size: 14px; }
+    .index { font-size: 8.5px; fill: #fff; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+    .camera { fill: #a23d50; stroke: #fff; stroke-width: 1px; }
+    .camera-arrow { fill: #a23d50; }
+    .camera-fov { fill: #a23d50; opacity: .17; }
+    .wifi { fill: #067a6b; stroke: #fff; stroke-width: 1px; }
+    .cabinet { fill: #60489a; stroke: #fff; stroke-width: 1px; }
+    .pc { fill: #256290; stroke: #fff; stroke-width: .85px; }
+    .printer { fill: #bd641d; stroke: #fff; stroke-width: 1px; }
+    .scanner { fill: #704724; stroke: #fff; stroke-width: 1px; }
+
+    .floor { fill: #f9faf9; }
+    .office, .server, .staff, .dock, .public, .showroom { fill: #f3f4f2; }
+    .outline { fill: #b5b9b7; }
+    .partition { fill: #c5c8c5; }
+    .rack { fill: #ebeeeb; stroke: #cdd3cf; stroke-width: .5px; }
+    .furniture { fill: #eef0ed; stroke: #d2d6d2; stroke-width: .5px; }
+    .step { fill: #edf0ee; stroke: #c8cfca; }
+    .tray { stroke: #a4aca8; opacity: .48; stroke-width: 1.4px; }
+    .room { fill: #69736e; stroke: #fbfcfd; }
+    .camera { fill: #81515d; stroke: #fff; stroke-width: 1.2px; }
+    .camera-fov { fill: #79817e; opacity: .32; }
+    .wifi { fill: #63847e; }
+    .pc { fill: #238350; stroke: #fff; stroke-width: 1.6px; }
+    .pc-barcode { fill: #bd530b; stroke: #fff; stroke-width: 1.6px; }
+    .pc-number { font-size: 8.5px; fill: #fff; text-anchor: middle; dominant-baseline: central; font-weight: 700; }
+    .printer { fill: #8064a0; }
+    .scanner { fill: #887460; }
+    .switch-unit { fill: #303e55; stroke: #fff; stroke-width: 2px; }
+    .server-unit { fill: #1a6357; stroke: #fff; stroke-width: 2px; }
+    .camera, .wifi, .pc, .printer, .scanner { stroke-width: 1.5px; }
+    .legend-note { font-size: 12px; fill: #56645e; }
+</style>
+    <rect width="1060" height="1015" fill="#fbfcfd"/>
+    <path class="dimension" d="M80 108H980M80 102v12m900-12v12M54 120V840m-6-720h12m-12 720h12"/>
+    
+<text x="80" y="46" class="heading">План точек оборудования</text>
+<text x="80" y="71" class="subtitle">Склад · 2 000 м² · камеры, Wi‑Fi, шкафы, рабочие места и оргтехника</text>
+<text x="530" y="102" class="dim-label">50 м</text>
+<text x="45" y="480" class="dim-label" transform="rotate(-90 45 480)">40 м</text>
+<g id="floors">
+<polygon class="office" points="80.01,283.49 423.49,283.49 423.49,120.01 80.01,120.01"/>
+<polygon class="office" points="423.51,283.49 653.49,283.49 653.49,120.01 423.51,120.01"/>
+<polygon class="server" points="653.51,155.99 689.49,155.99 689.49,120.01 653.51,120.01"/>
+<polygon class="staff" points="689.51,191.99 789.49,191.99 789.49,120.01 689.51,120.01"/>
+<polygon class="staff" points="789.51,191.99 834.49,191.99 834.49,120.01 789.51,120.01"/>
+<polygon class="staff" points="834.51,191.99 879.49,191.99 879.49,120.01 834.51,120.01"/>
+<polygon class="staff" points="879.51,191.99 938.49,191.99 938.49,120.01 879.51,120.01"/>
+<polygon class="dock" points="80.01,839.99 433.49,839.99 433.49,660.01 80.01,660.01"/>
+<polygon class="dock" points="433.51,839.99 706.99,839.99 706.99,660.01 433.51,660.01"/>
+<polygon class="dock" points="707.01,772.99 942.99,772.99 942.99,660.01 707.01,660.01"/>
+<polygon class="public" points="943.01,772.99 979.99,772.99 979.99,660.01 943.01,660.01"/>
+<polygon class="showroom" points="898.01,659.99 979.99,659.99 979.99,420.01 898.01,420.01"/>
+<polygon class="public" points="707.01,839.99 979.99,839.99 979.99,773.01 707.01,773.01"/>
+<polygon class="floor" points="938.51,192.01 689.49,192.01 689.49,156.01 653.51,156.01 653.51,283.51 80.01,283.51 80.01,659.99 897.99,659.99 897.99,419.99 979.99,419.99 979.99,120.01 938.51,120.01"/>
+</g><g id="architecture">
+<polygon class="outline" points="80.01,122.25 979.99,122.25 979.99,117.75 80.01,117.75"/>
+<polygon class="outline" points="82.25,837.73 82.25,122.27 77.75,122.27 77.75,837.73"/>
+<polygon class="outline" points="982.25,777.99 982.25,122.27 977.75,122.27 977.75,777.99"/>
+<polygon class="outline" points="982.25,837.73 982.25,803.01 977.75,803.01 977.75,837.73"/>
+<polygon class="outline" points="80.01,842.25 232.99,842.25 232.99,837.75 80.01,837.75"/>
+<polygon class="outline" points="287.01,842.25 558.99,842.25 558.99,837.75 287.01,837.75"/>
+<polygon class="outline" points="613.01,842.25 979.99,842.25 979.99,837.75 613.01,837.75"/>
+<polygon class="partition" points="424.40,282.58 424.40,122.27 422.60,122.27 422.60,282.58"/>
+<polygon class="partition" points="654.40,282.58 654.40,122.27 652.60,122.27 652.60,282.58"/>
+<polygon class="partition" points="82.27,284.40 347.99,284.40 347.99,282.60 82.27,282.60"/>
+<polygon class="partition" points="368.01,284.40 577.99,284.40 577.99,282.60 368.01,282.60"/>
+<polygon class="partition" points="598.01,284.40 653.49,284.40 653.49,282.60 598.01,282.60"/>
+<polygon class="partition" points="690.40,191.08 690.40,122.27 688.60,122.27 688.60,191.08"/>
+<polygon class="partition" points="654.42,156.90 667.99,156.90 667.99,155.10 654.42,155.10"/>
+<polygon class="partition" points="684.01,156.90 688.58,156.90 688.58,155.10 684.01,155.10"/>
+<polygon class="partition" points="790.40,153.99 790.40,122.27 788.60,122.27 788.60,153.99"/>
+<polygon class="partition" points="790.40,191.08 790.40,174.01 788.60,174.01 788.60,191.08"/>
+<polygon class="partition" points="835.40,191.08 835.40,122.27 833.60,122.27 833.60,191.08"/>
+<polygon class="partition" points="880.40,191.08 880.40,122.27 878.60,122.27 878.60,191.08"/>
+<polygon class="partition" points="939.40,191.08 939.40,122.27 937.60,122.27 937.60,191.08"/>
+<polygon class="partition" points="789.51,192.90 834.49,192.90 834.49,191.10 789.51,191.10"/>
+<polygon class="partition" points="689.51,192.90 717.99,192.90 717.99,191.10 689.51,191.10"/>
+<polygon class="partition" points="738.01,192.90 789.49,192.90 789.49,191.10 738.01,191.10"/>
+<polygon class="partition" points="834.51,192.90 844.99,192.90 844.99,191.10 834.51,191.10"/>
+<polygon class="partition" points="863.01,192.90 879.49,192.90 879.49,191.10 863.01,191.10"/>
+<polygon class="partition" points="879.51,192.90 900.99,192.90 900.99,191.10 879.51,191.10"/>
+<polygon class="partition" points="923.01,192.90 938.49,192.90 938.49,191.10 923.01,191.10"/>
+<polygon class="partition" points="82.27,660.90 182.99,660.90 182.99,659.10 82.27,659.10"/>
+<polygon class="partition" points="255.01,660.90 433.49,660.90 433.49,659.10 255.01,659.10"/>
+<polygon class="partition" points="433.51,660.90 517.99,660.90 517.99,659.10 433.51,659.10"/>
+<polygon class="partition" points="590.01,660.90 706.99,660.90 706.99,659.10 590.01,659.10"/>
+<polygon class="partition" points="707.01,660.90 853.99,660.90 853.99,659.10 707.01,659.10"/>
+<polygon class="partition" points="881.01,660.90 897.99,660.90 897.99,659.10 881.01,659.10"/>
+<polygon class="partition" points="434.40,736.99 434.40,660.92 432.60,660.92 432.60,736.99"/>
+<polygon class="partition" points="434.40,837.73 434.40,791.01 432.60,791.01 432.60,837.73"/>
+<polygon class="partition" points="707.90,726.99 707.90,660.92 706.10,660.92 706.10,726.99"/>
+<polygon class="partition" points="707.90,837.73 707.90,763.01 706.10,763.01 706.10,837.73"/>
+<polygon class="partition" points="898.01,420.90 977.73,420.90 977.73,419.10 898.01,419.10"/>
+<polygon class="partition" points="898.90,659.08 898.90,420.92 897.10,420.92 897.10,659.08"/>
+<polygon class="partition" points="898.01,660.90 950.99,660.90 950.99,659.10 898.01,659.10"/>
+<polygon class="partition" points="975.01,660.90 977.73,660.90 977.73,659.10 975.01,659.10"/>
+<polygon class="partition" points="943.90,772.08 943.90,660.92 942.10,660.92 942.10,772.08"/>
+<polygon class="partition" points="707.92,773.90 717.99,773.90 717.99,772.10 707.92,772.10"/>
+<polygon class="partition" points="740.01,773.90 749.99,773.90 749.99,772.10 740.01,772.10"/>
+<polygon class="partition" points="750.01,773.90 885.99,773.90 885.99,772.10 750.01,772.10"/>
+<polygon class="partition" points="886.01,773.90 942.99,773.90 942.99,772.10 886.01,772.10"/>
+<polygon class="step" points="233.00,869.00 287.00,869.00 287.00,840.02 233.00,840.02"/>
+<polygon class="step" points="559.00,869.00 613.00,869.00 613.00,840.02 559.00,840.02"/>
+<polygon class="step" points="980.02,803.00 1003.00,803.00 1003.00,778.00 980.02,778.00"/>
+<polygon class="step" points="913.00,105.00 949.00,105.00 949.00,75.00 913.00,75.00"/>
+<polygon class="step" points="920.56,97.11 941.44,97.11 941.44,82.89 920.56,82.89"/>
+</g><g id="rack-layout">
+<polygon class="rack" points="185.32,374.11 185.32,349.89 211.69,349.89 211.69,374.11"/>
+<polygon class="rack" points="212.31,374.11 212.31,349.89 238.68,349.89 238.68,374.11"/>
+<polygon class="rack" points="239.31,374.11 239.31,349.89 265.68,349.89 265.68,374.11"/>
+<polygon class="rack" points="266.31,374.11 266.31,349.89 292.68,349.89 292.68,374.11"/>
+<polygon class="rack" points="293.31,374.11 293.31,349.89 319.68,349.89 319.68,374.11"/>
+<polygon class="rack" points="320.31,374.11 320.31,349.89 346.68,349.89 346.68,374.11"/>
+<polygon class="rack" points="347.31,374.11 347.31,349.89 373.68,349.89 373.68,374.11"/>
+<polygon class="rack" points="374.32,374.11 374.32,349.89 400.69,349.89 400.69,374.11"/>
+<polygon class="rack" points="401.32,374.11 401.32,349.89 427.69,349.89 427.69,374.11"/>
+<polygon class="rack" points="428.32,374.11 428.32,349.89 454.69,349.89 454.69,374.11"/>
+<polygon class="rack" points="455.32,374.11 455.32,349.89 481.69,349.89 481.69,374.11"/>
+<polygon class="rack" points="482.32,374.11 482.32,349.89 508.69,349.89 508.69,374.11"/>
+<polygon class="rack" points="509.32,374.11 509.32,349.89 535.69,349.89 535.69,374.11"/>
+<polygon class="rack" points="536.32,374.11 536.32,349.89 562.69,349.89 562.69,374.11"/>
+<polygon class="rack" points="563.32,374.11 563.32,349.89 589.69,349.89 589.69,374.11"/>
+<polygon class="rack" points="590.32,374.11 590.32,349.89 616.69,349.89 616.69,374.11"/>
+<polygon class="rack" points="617.32,374.11 617.32,349.89 643.69,349.89 643.69,374.11"/>
+<polygon class="rack" points="644.31,374.11 644.31,349.89 670.68,349.89 670.68,374.11"/>
+<polygon class="rack" points="671.32,374.11 671.32,349.89 697.68,349.89 697.68,374.11"/>
+<polygon class="rack" points="698.32,374.11 698.32,349.89 724.68,349.89 724.68,374.11"/>
+<polygon class="rack" points="725.32,374.11 725.32,349.89 751.68,349.89 751.68,374.11"/>
+<polygon class="rack" points="752.32,374.11 752.32,349.89 778.68,349.89 778.68,374.11"/>
+<polygon class="rack" points="779.32,374.11 779.32,349.89 805.68,349.89 805.68,374.11"/>
+<polygon class="rack" points="806.32,374.11 806.32,349.89 832.68,349.89 832.68,374.11"/>
+<polygon class="rack" points="185.32,455.11 185.32,430.89 211.69,430.89 211.69,455.11"/>
+<polygon class="rack" points="212.31,455.11 212.31,430.89 238.68,430.89 238.68,455.11"/>
+<polygon class="rack" points="239.31,455.11 239.31,430.89 265.68,430.89 265.68,455.11"/>
+<polygon class="rack" points="266.31,455.11 266.31,430.89 292.68,430.89 292.68,455.11"/>
+<polygon class="rack" points="293.31,455.11 293.31,430.89 319.68,430.89 319.68,455.11"/>
+<polygon class="rack" points="320.31,455.11 320.31,430.89 346.68,430.89 346.68,455.11"/>
+<polygon class="rack" points="347.31,455.11 347.31,430.89 373.68,430.89 373.68,455.11"/>
+<polygon class="rack" points="374.32,455.11 374.32,430.89 400.69,430.89 400.69,455.11"/>
+<polygon class="rack" points="401.32,455.11 401.32,430.89 427.69,430.89 427.69,455.11"/>
+<polygon class="rack" points="428.32,455.11 428.32,430.89 454.69,430.89 454.69,455.11"/>
+<polygon class="rack" points="455.32,455.11 455.32,430.89 481.69,430.89 481.69,455.11"/>
+<polygon class="rack" points="482.32,455.11 482.32,430.89 508.69,430.89 508.69,455.11"/>
+<polygon class="rack" points="509.32,455.11 509.32,430.89 535.69,430.89 535.69,455.11"/>
+<polygon class="rack" points="536.32,455.11 536.32,430.89 562.69,430.89 562.69,455.11"/>
+<polygon class="rack" points="563.32,455.11 563.32,430.89 589.69,430.89 589.69,455.11"/>
+<polygon class="rack" points="590.32,455.11 590.32,430.89 616.69,430.89 616.69,455.11"/>
+<polygon class="rack" points="617.32,455.11 617.32,430.89 643.69,430.89 643.69,455.11"/>
+<polygon class="rack" points="644.31,455.11 644.31,430.89 670.68,430.89 670.68,455.11"/>
+<polygon class="rack" points="671.32,455.11 671.32,430.89 697.68,430.89 697.68,455.11"/>
+<polygon class="rack" points="698.32,455.11 698.32,430.89 724.68,430.89 724.68,455.11"/>
+<polygon class="rack" points="725.32,455.11 725.32,430.89 751.68,430.89 751.68,455.11"/>
+<polygon class="rack" points="752.32,455.11 752.32,430.89 778.68,430.89 778.68,455.11"/>
+<polygon class="rack" points="779.32,455.11 779.32,430.89 805.68,430.89 805.68,455.11"/>
+<polygon class="rack" points="806.32,455.11 806.32,430.89 832.68,430.89 832.68,455.11"/>
+<polygon class="rack" points="185.32,536.11 185.32,511.89 211.69,511.89 211.69,536.11"/>
+<polygon class="rack" points="212.31,536.11 212.31,511.89 238.68,511.89 238.68,536.11"/>
+<polygon class="rack" points="239.31,536.11 239.31,511.89 265.68,511.89 265.68,536.11"/>
+<polygon class="rack" points="266.31,536.11 266.31,511.89 292.68,511.89 292.68,536.11"/>
+<polygon class="rack" points="293.31,536.11 293.31,511.89 319.68,511.89 319.68,536.11"/>
+<polygon class="rack" points="320.31,536.11 320.31,511.89 346.68,511.89 346.68,536.11"/>
+<polygon class="rack" points="347.31,536.11 347.31,511.89 373.68,511.89 373.68,536.11"/>
+<polygon class="rack" points="374.32,536.11 374.32,511.89 400.69,511.89 400.69,536.11"/>
+<polygon class="rack" points="401.32,536.11 401.32,511.89 427.69,511.89 427.69,536.11"/>
+<polygon class="rack" points="428.32,536.11 428.32,511.89 454.69,511.89 454.69,536.11"/>
+<polygon class="rack" points="455.32,536.11 455.32,511.89 481.69,511.89 481.69,536.11"/>
+<polygon class="rack" points="482.32,536.11 482.32,511.89 508.69,511.89 508.69,536.11"/>
+<polygon class="rack" points="509.32,536.11 509.32,511.89 535.69,511.89 535.69,536.11"/>
+<polygon class="rack" points="536.32,536.11 536.32,511.89 562.69,511.89 562.69,536.11"/>
+<polygon class="rack" points="563.32,536.11 563.32,511.89 589.69,511.89 589.69,536.11"/>
+<polygon class="rack" points="590.32,536.11 590.32,511.89 616.69,511.89 616.69,536.11"/>
+<polygon class="rack" points="617.32,536.11 617.32,511.89 643.69,511.89 643.69,536.11"/>
+<polygon class="rack" points="644.31,536.11 644.31,511.89 670.68,511.89 670.68,536.11"/>
+<polygon class="rack" points="671.32,536.11 671.32,511.89 697.68,511.89 697.68,536.11"/>
+<polygon class="rack" points="698.32,536.11 698.32,511.89 724.68,511.89 724.68,536.11"/>
+<polygon class="rack" points="725.32,536.11 725.32,511.89 751.68,511.89 751.68,536.11"/>
+<polygon class="rack" points="752.32,536.11 752.32,511.89 778.68,511.89 778.68,536.11"/>
+<polygon class="rack" points="779.32,536.11 779.32,511.89 805.68,511.89 805.68,536.11"/>
+<polygon class="rack" points="806.32,536.11 806.32,511.89 832.68,511.89 832.68,536.11"/>
+<polygon class="rack" points="185.32,617.10 185.32,592.90 211.69,592.90 211.69,617.10"/>
+<polygon class="rack" points="212.31,617.10 212.31,592.90 238.68,592.90 238.68,617.10"/>
+<polygon class="rack" points="239.31,617.10 239.31,592.90 265.68,592.90 265.68,617.10"/>
+<polygon class="rack" points="266.31,617.10 266.31,592.90 292.68,592.90 292.68,617.10"/>
+<polygon class="rack" points="293.31,617.10 293.31,592.90 319.68,592.90 319.68,617.10"/>
+<polygon class="rack" points="320.31,617.10 320.31,592.90 346.68,592.90 346.68,617.10"/>
+<polygon class="rack" points="347.31,617.10 347.31,592.90 373.68,592.90 373.68,617.10"/>
+<polygon class="rack" points="374.32,617.10 374.32,592.90 400.69,592.90 400.69,617.10"/>
+<polygon class="rack" points="401.32,617.10 401.32,592.90 427.69,592.90 427.69,617.10"/>
+<polygon class="rack" points="428.32,617.10 428.32,592.90 454.69,592.90 454.69,617.10"/>
+<polygon class="rack" points="455.32,617.10 455.32,592.90 481.69,592.90 481.69,617.10"/>
+<polygon class="rack" points="482.32,617.10 482.32,592.90 508.69,592.90 508.69,617.10"/>
+<polygon class="rack" points="509.32,617.10 509.32,592.90 535.69,592.90 535.69,617.10"/>
+<polygon class="rack" points="536.32,617.10 536.32,592.90 562.69,592.90 562.69,617.10"/>
+<polygon class="rack" points="563.32,617.10 563.32,592.90 589.69,592.90 589.69,617.10"/>
+<polygon class="rack" points="590.32,617.10 590.32,592.90 616.69,592.90 616.69,617.10"/>
+<polygon class="rack" points="617.32,617.10 617.32,592.90 643.69,592.90 643.69,617.10"/>
+<polygon class="rack" points="644.31,617.10 644.31,592.90 670.68,592.90 670.68,617.10"/>
+<polygon class="rack" points="671.32,617.10 671.32,592.90 697.68,592.90 697.68,617.10"/>
+<polygon class="rack" points="698.32,617.10 698.32,592.90 724.68,592.90 724.68,617.10"/>
+<polygon class="rack" points="725.32,617.10 725.32,592.90 751.68,592.90 751.68,617.10"/>
+<polygon class="rack" points="752.32,617.10 752.32,592.90 778.68,592.90 778.68,617.10"/>
+<polygon class="rack" points="779.32,617.10 779.32,592.90 805.68,592.90 805.68,617.10"/>
+<polygon class="rack" points="806.32,617.10 806.32,592.90 832.68,592.90 832.68,617.10"/>
+<polygon class="rack" points="99.00,836.00 99.00,818.00 153.00,818.00 153.00,836.00"/>
+<polygon class="rack" points="153.02,836.00 153.02,818.00 189.02,818.00 189.02,836.00"/>
+<polygon class="rack" points="189.04,836.00 189.04,818.00 207.04,818.00 207.04,836.00"/>
+<polygon class="rack" points="300.00,836.00 300.00,818.00 354.00,818.00 354.00,836.00"/>
+<polygon class="rack" points="354.02,836.00 354.02,818.00 390.02,818.00 390.02,836.00"/>
+<polygon class="rack" points="390.04,836.00 390.04,818.00 408.04,818.00 408.04,836.00"/>
+<polygon class="rack" points="102.00,736.00 84.00,736.00 84.00,682.00 102.00,682.00"/>
+<polygon class="rack" points="102.00,790.02 84.00,790.02 84.00,736.02 102.00,736.02"/>
+<polygon class="rack" points="102.00,808.04 84.00,808.04 84.00,790.04 102.00,790.04"/>
+<polygon class="rack" points="445.00,836.00 445.00,818.00 499.00,818.00 499.00,836.00"/>
+<polygon class="rack" points="499.02,836.00 499.02,818.00 535.02,818.00 535.02,836.00"/>
+<polygon class="rack" points="535.04,836.00 535.04,818.00 553.04,818.00 553.04,836.00"/>
+<polygon class="rack" points="623.00,836.00 623.00,818.00 677.00,818.00 677.00,836.00"/>
+<polygon class="rack" points="677.02,836.00 677.02,818.00 695.02,818.00 695.02,836.00"/>
+<polygon class="rack" points="454.00,731.00 436.00,731.00 436.00,695.00 454.00,695.00"/>
+<polygon class="rack" points="704.00,717.00 686.00,717.00 686.00,681.00 704.00,681.00"/>
+<polygon class="rack" points="720.00,682.00 720.00,664.00 774.00,664.00 774.00,682.00"/>
+<polygon class="rack" points="774.02,682.00 774.02,664.00 810.02,664.00 810.02,682.00"/>
+<polygon class="rack" points="810.04,682.00 810.04,664.00 828.04,664.00 828.04,682.00"/>
+<polygon class="rack" points="889.00,682.00 889.00,664.00 925.00,664.00 925.00,682.00"/>
+<polygon class="rack" points="728.00,721.00 710.00,721.00 710.00,685.00 728.00,685.00"/>
+</g><g id="furniture-layout">
+<polygon class="furniture" points="172.15,372.98 183.85,372.98 183.85,351.02 172.15,351.02"/>
+<polygon class="furniture" points="834.15,372.98 845.85,372.98 845.85,351.02 834.15,351.02"/>
+<polygon class="furniture" points="172.15,453.98 183.85,453.98 183.85,432.02 172.15,432.02"/>
+<polygon class="furniture" points="834.15,453.98 845.85,453.98 845.85,432.02 834.15,432.02"/>
+<polygon class="furniture" points="172.15,534.98 183.85,534.98 183.85,513.02 172.15,513.02"/>
+<polygon class="furniture" points="834.15,534.98 845.85,534.98 845.85,513.02 834.15,513.02"/>
+<polygon class="furniture" points="172.15,615.98 183.85,615.98 183.85,594.02 172.15,594.02"/>
+<polygon class="furniture" points="834.15,615.98 845.85,615.98 845.85,594.02 834.15,594.02"/>
+<polygon class="furniture" points="82.27,628.30 121.87,628.30 121.87,541.90 82.27,541.90"/>
+<polygon class="furniture" points="82.27,533.80 121.87,533.80 121.87,447.40 82.27,447.40"/>
+<polygon class="furniture" points="938.13,310.10 977.73,310.10 977.73,223.70 938.13,223.70"/>
+<polygon class="furniture" points="938.13,404.60 977.73,404.60 977.73,318.20 938.13,318.20"/>
+<polygon class="furniture" points="163.94,138.45 194.00,138.45 194.00,124.41 163.94,124.41"/>
+<polygon class="furniture" points="229.94,138.45 260.00,138.45 260.00,124.41 229.94,124.41"/>
+<polygon class="furniture" points="295.94,138.45 326.00,138.45 326.00,124.41 295.94,124.41"/>
+<polygon class="furniture" points="194.06,266.38 164.00,266.38 164.00,280.42 194.06,280.42"/>
+<polygon class="furniture" points="260.06,266.38 230.00,266.38 230.00,280.42 260.06,280.42"/>
+<polygon class="furniture" points="326.06,266.38 296.00,266.38 296.00,280.42 326.06,280.42"/>
+<polygon class="furniture" points="98.45,234.06 98.45,204.00 84.41,204.00 84.41,234.06"/>
+<polygon class="furniture" points="406.38,203.94 406.38,234.00 420.42,234.00 420.42,203.94"/>
+<polygon class="furniture" points="515.94,138.45 546.00,138.45 546.00,124.41 515.94,124.41"/>
+<polygon class="furniture" points="546.06,266.38 516.00,266.38 516.00,280.42 546.06,280.42"/>
+<polygon class="furniture" points="440.62,234.06 440.62,204.00 426.58,204.00 426.58,234.06"/>
+<polygon class="furniture" points="636.38,203.94 636.38,234.00 650.42,234.00 650.42,203.94"/>
+<polygon class="furniture" points="206.00,144.00 224.00,144.00 224.00,135.00 206.00,135.00"/>
+<polygon class="furniture" points="206.00,282.00 224.00,282.00 224.00,273.00 206.00,273.00"/>
+<polygon class="furniture" points="552.00,144.00 570.00,144.00 570.00,135.00 552.00,135.00"/>
+<polygon class="furniture" points="552.00,282.00 570.00,282.00 570.00,273.00 552.00,273.00"/>
+<polygon class="furniture" points="725.00,166.47 761.00,166.47 761.00,151.53 725.00,151.53"/>
+<polygon class="furniture" points="86.49,609.19 88.53,606.34 86.18,604.67 84.15,607.52"/>
+<polygon class="furniture" points="86.43,514.16 88.49,511.42 86.18,509.69 84.12,512.43"/>
+<polygon class="furniture" points="973.51,242.81 971.47,245.66 973.82,247.33 975.85,244.48"/>
+<polygon class="furniture" points="973.51,337.81 971.47,340.66 973.82,342.33 975.85,339.48"/>
+<polygon class="furniture" points="775.96,760.02 754.00,760.02 754.00,772.08 775.96,772.08"/>
+<polygon class="furniture" points="825.96,760.02 804.00,760.02 804.00,772.08 825.96,772.08"/>
+<polygon class="furniture" points="875.96,760.02 854.00,760.02 854.00,772.08 875.96,772.08"/>
+<polygon class="furniture" points="896.00,761.00 914.00,761.00 914.00,752.00 896.00,752.00"/>
+<polygon class="furniture" points="920.00,761.00 938.00,761.00 938.00,752.00 920.00,752.00"/>
+<polygon class="furniture" points="302.00,672.98 323.96,672.98 323.96,660.92 302.00,660.92"/>
+<polygon class="furniture" points="362.00,672.98 383.96,672.98 383.96,660.92 362.00,660.92"/>
+<polygon class="furniture" points="465.00,672.98 486.96,672.98 486.96,660.92 465.00,660.92"/>
+<polygon class="furniture" points="626.00,672.98 647.96,672.98 647.96,660.92 626.00,660.92"/>
+<polygon class="furniture" points="278.08,669.95 278.08,678.05 293.92,678.05 293.92,669.95"/>
+<polygon class="furniture" points="336.08,669.95 336.08,678.05 351.92,678.05 351.92,669.95"/>
+<polygon class="furniture" points="397.08,669.95 397.08,678.05 412.92,678.05 412.92,669.95"/>
+<polygon class="furniture" points="442.08,669.95 442.08,678.05 457.92,678.05 457.92,669.95"/>
+<polygon class="furniture" points="495.08,669.95 495.08,678.05 510.92,678.05 510.92,669.95"/>
+<polygon class="furniture" points="660.08,669.95 660.08,678.05 675.92,678.05 675.92,669.95"/>
+<polygon class="furniture" points="910.98,482.00 910.98,460.04 898.92,460.04 898.92,482.00"/>
+<polygon class="furniture" points="910.98,546.00 910.98,524.04 898.92,524.04 898.92,546.00"/>
+</g><g id="room-labels">
+<text x="258" y="213" class="room" >Офис · 8 мест</text>
+<text x="539" y="206" class="room" >Офис · 4 места</text>
+<text x="676" y="175" class="room" >Серверная</text>
+<text x="738" y="211" class="room" >Комната приёма пищи</text>
+<text x="812" y="168" class="room" >Кухня</text>
+<text x="857" y="165" class="room" >С/У 1</text>
+<text x="910" y="165" class="room" >С/У 2</text>
+<text x="505" y="311" class="room" >Хранение и комплектация</text>
+<text x="942" y="567" class="room" >Шоурум</text>
+<text x="267" y="715" class="room" >Отгрузка</text>
+<text x="550" y="719" class="room" >Приёмка</text>
+<text x="832" y="714" class="room" >Выдача</text>
+<text x="828" y="815" class="room" >Клиентская зона</text>
+<text x="260" y="882" class="room" >Дебаркадер · отгрузка</text>
+<text x="586" y="882" class="room" >Дебаркадер · приёмка</text>
+<text x="1008" y="817" class="room" >Вход</text>
+</g>
+<g id="wall-conduits">
+<path class="tray" d="M84.00 124.00L976.00 124.00"/>
+<path class="tray" d="M84.00 836.00L976.00 836.00"/>
+<path class="tray" d="M84.00 124.00L84.00 836.00"/>
+<path class="tray" d="M976.00 124.00L976.00 836.00"/>
+<path class="tray" d="M84.00 659.00L976.00 659.00"/>
+<path class="tray" d="M84.00 286.00L651.00 286.00"/>
+<path class="tray" d="M421.00 124.00L421.00 286.00"/>
+<path class="tray" d="M651.00 124.00L651.00 286.00"/>
+<path class="tray" d="M687.00 194.00L936.00 194.00"/>
+<path class="tray" d="M687.00 124.00L687.00 194.00"/>
+<path class="tray" d="M787.00 124.00L787.00 194.00"/>
+<path class="tray" d="M832.00 124.00L832.00 194.00"/>
+<path class="tray" d="M877.00 124.00L877.00 194.00"/>
+<path class="tray" d="M936.00 124.00L936.00 194.00"/>
+<path class="tray" d="M895.00 418.00L976.00 418.00"/>
+<path class="tray" d="M895.00 418.00L895.00 659.00"/>
+<path class="tray" d="M430.50 659.00L430.50 836.00"/>
+<path class="tray" d="M704.00 659.00L704.00 836.00"/>
+<path class="tray" d="M704.00 775.00L940.00 775.00"/>
+<path class="tray" d="M940.00 659.00L940.00 775.00"/>
+</g>
+<g id="camera-sectors" aria-hidden="true">
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(260.00 114.00) rotate(-25.00)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(260.00 846.00) rotate(25.00)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(440.00 114.00) rotate(-25.00)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(440.00 846.00) rotate(25.00)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(620.00 114.00) rotate(-25.00)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(620.00 846.00) rotate(25.00)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(800.00 114.00) rotate(-10.40)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(800.00 846.00) rotate(25.00)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(74.00 300.00) rotate(115.00)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(986.00 300.00) rotate(65.00)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(74.00 480.00) rotate(115.00)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(986.00 480.00) rotate(65.00)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(74.00 660.00) rotate(115.00)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(986.00 660.00) rotate(65.00)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(86.00 114.00) rotate(-0.00)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(74.00 126.00) rotate(90.00)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(974.00 114.00) rotate(-180.00)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(986.00 126.00) rotate(90.00)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(86.00 846.00) rotate(-0.00)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(74.00 834.00) rotate(-90.00)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(974.00 846.00) rotate(-180.00)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(986.00 834.00) rotate(-90.00)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(103.50 143.50) rotate(45.00)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(413.50 143.50) rotate(135.00)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(103.50 273.50) rotate(-45.00)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(413.50 273.50) rotate(-135.00)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(433.50 143.50) rotate(45.00)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(643.50 143.50) rotate(135.00)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(433.50 273.50) rotate(-45.00)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(643.50 273.50) rotate(-135.00)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(103.50 670.00) rotate(45.00)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(423.50 670.00) rotate(135.00)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(103.50 816.50) rotate(-45.00)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(423.50 816.50) rotate(-135.00)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(443.50 670.00) rotate(45.00)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(956.50 670.00) rotate(135.00)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(443.50 816.50) rotate(-45.00)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(956.50 816.50) rotate(-135.00)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(86.05 339.00) rotate(-0.00)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(973.95 339.00) rotate(-180.00)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(86.05 402.50) rotate(-0.00)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(973.95 402.50) rotate(-180.00)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(86.05 483.50) rotate(-0.00)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(893.30 483.50) rotate(-180.00)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(86.05 564.50) rotate(-0.00)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(893.30 564.50) rotate(-180.00)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(86.05 632.00) rotate(-0.00)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(893.30 632.00) rotate(-180.00)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(215.00 826.00) rotate(38.00)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(541.00 826.00) rotate(38.00)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(966.00 764.00) rotate(62.00)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(975.00 625.00) rotate(108.92)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(972.00 444.00) rotate(158.05)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(972.00 508.00) rotate(158.05)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(332.00 301.00) rotate(-33.94)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(562.00 301.00) rotate(-33.94)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(679.00 187.00) rotate(-95.53)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(752.00 214.00) rotate(-137.49)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(762.00 178.00) rotate(-26.98)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(319.00 125.00) rotate(131.10)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(581.00 125.00) rotate(117.05)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(401.00 687.00) rotate(-160.67)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(497.00 687.00) rotate(-136.40)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(674.00 687.00) rotate(-151.61)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(927.00 738.00) rotate(165.96)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(177.00 637.00) rotate(28.71)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(508.00 637.00) rotate(26.57)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(830.00 638.00) rotate(30.74)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(414.00 718.00) rotate(67.03)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(685.00 711.00) rotate(57.09)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(87.00 606.00) rotate(-54.46)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(87.00 511.00) rotate(-53.13)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(973.00 246.00) rotate(125.54)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(973.00 341.00) rotate(125.54)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(87.00 347.00) rotate(9.36)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(973.00 347.00) rotate(173.57)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(87.00 428.00) rotate(9.36)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(891.00 428.00) rotate(163.61)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(87.00 509.00) rotate(9.36)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(891.00 509.00) rotate(163.61)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(87.00 590.00) rotate(9.36)"/>
+<path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z" transform="translate(891.00 590.00) rotate(163.61)"/>
+</g><g id="camera-points">
+<g id="camera-001" transform="translate(260.00 114.00)"><title>Камера · Периметр 01</title><circle class="camera" r="7.4"/></g>
+<g id="camera-002" transform="translate(260.00 846.00)"><title>Камера · Периметр 02</title><circle class="camera" r="7.4"/></g>
+<g id="camera-003" transform="translate(440.00 114.00)"><title>Камера · Периметр 03</title><circle class="camera" r="7.4"/></g>
+<g id="camera-004" transform="translate(440.00 846.00)"><title>Камера · Периметр 04</title><circle class="camera" r="7.4"/></g>
+<g id="camera-005" transform="translate(620.00 114.00)"><title>Камера · Периметр 05</title><circle class="camera" r="7.4"/></g>
+<g id="camera-006" transform="translate(620.00 846.00)"><title>Камера · Периметр 06</title><circle class="camera" r="7.4"/></g>
+<g id="camera-007" transform="translate(800.00 114.00)"><title>Камера · Мусорная площадка 07</title><circle class="camera" r="7.4"/></g>
+<g id="camera-008" transform="translate(800.00 846.00)"><title>Камера · Периметр 08</title><circle class="camera" r="7.4"/></g>
+<g id="camera-009" transform="translate(74.00 300.00)"><title>Камера · Периметр 09</title><circle class="camera" r="7.4"/></g>
+<g id="camera-010" transform="translate(986.00 300.00)"><title>Камера · Периметр 10</title><circle class="camera" r="7.4"/></g>
+<g id="camera-011" transform="translate(74.00 480.00)"><title>Камера · Периметр 11</title><circle class="camera" r="7.4"/></g>
+<g id="camera-012" transform="translate(986.00 480.00)"><title>Камера · Периметр 12</title><circle class="camera" r="7.4"/></g>
+<g id="camera-013" transform="translate(74.00 660.00)"><title>Камера · Периметр 13</title><circle class="camera" r="7.4"/></g>
+<g id="camera-014" transform="translate(986.00 660.00)"><title>Камера · Периметр 14</title><circle class="camera" r="7.4"/></g>
+<g id="camera-015" transform="translate(86.00 114.00)"><title>Камера · Угловая фасадная 15</title><circle class="camera" r="7.4"/></g>
+<g id="camera-016" transform="translate(74.00 126.00)"><title>Камера · Угловая фасадная 16</title><circle class="camera" r="7.4"/></g>
+<g id="camera-017" transform="translate(974.00 114.00)"><title>Камера · Угловая фасадная 17</title><circle class="camera" r="7.4"/></g>
+<g id="camera-018" transform="translate(986.00 126.00)"><title>Камера · Угловая фасадная 18</title><circle class="camera" r="7.4"/></g>
+<g id="camera-019" transform="translate(86.00 846.00)"><title>Камера · Угловая фасадная 19</title><circle class="camera" r="7.4"/></g>
+<g id="camera-020" transform="translate(74.00 834.00)"><title>Камера · Угловая фасадная 20</title><circle class="camera" r="7.4"/></g>
+<g id="camera-021" transform="translate(974.00 846.00)"><title>Камера · Угловая фасадная 21</title><circle class="camera" r="7.4"/></g>
+<g id="camera-022" transform="translate(986.00 834.00)"><title>Камера · Угловая фасадная 22</title><circle class="camera" r="7.4"/></g>
+<g id="camera-023" transform="translate(103.50 143.50)"><title>Камера · Угол помещения 01</title><circle class="camera" r="7.4"/></g>
+<g id="camera-024" transform="translate(413.50 143.50)"><title>Камера · Угол помещения 02</title><circle class="camera" r="7.4"/></g>
+<g id="camera-025" transform="translate(103.50 273.50)"><title>Камера · Угол помещения 03</title><circle class="camera" r="7.4"/></g>
+<g id="camera-026" transform="translate(413.50 273.50)"><title>Камера · Угол помещения 04</title><circle class="camera" r="7.4"/></g>
+<g id="camera-027" transform="translate(433.50 143.50)"><title>Камера · Угол помещения 05</title><circle class="camera" r="7.4"/></g>
+<g id="camera-028" transform="translate(643.50 143.50)"><title>Камера · Угол помещения 06</title><circle class="camera" r="7.4"/></g>
+<g id="camera-029" transform="translate(433.50 273.50)"><title>Камера · Угол помещения 07</title><circle class="camera" r="7.4"/></g>
+<g id="camera-030" transform="translate(643.50 273.50)"><title>Камера · Угол помещения 08</title><circle class="camera" r="7.4"/></g>
+<g id="camera-031" transform="translate(103.50 670.00)"><title>Камера · Угол помещения 09</title><circle class="camera" r="7.4"/></g>
+<g id="camera-032" transform="translate(423.50 670.00)"><title>Камера · Угол помещения 10</title><circle class="camera" r="7.4"/></g>
+<g id="camera-033" transform="translate(103.50 816.50)"><title>Камера · Угол помещения 11</title><circle class="camera" r="7.4"/></g>
+<g id="camera-034" transform="translate(423.50 816.50)"><title>Камера · Угол помещения 12</title><circle class="camera" r="7.4"/></g>
+<g id="camera-035" transform="translate(443.50 670.00)"><title>Камера · Угол помещения 13</title><circle class="camera" r="7.4"/></g>
+<g id="camera-036" transform="translate(956.50 670.00)"><title>Камера · Угол помещения 14</title><circle class="camera" r="7.4"/></g>
+<g id="camera-037" transform="translate(443.50 816.50)"><title>Камера · Угол помещения 15</title><circle class="camera" r="7.4"/></g>
+<g id="camera-038" transform="translate(956.50 816.50)"><title>Камера · Угол помещения 16</title><circle class="camera" r="7.4"/></g>
+<g id="camera-039" transform="translate(86.05 339.00)"><title>Камера · Проход стеллажей 01</title><circle class="camera" r="7.4"/></g>
+<g id="camera-040" transform="translate(973.95 339.00)"><title>Камера · Проход стеллажей 02</title><circle class="camera" r="7.4"/></g>
+<g id="camera-041" transform="translate(86.05 402.50)"><title>Камера · Проход стеллажей 03</title><circle class="camera" r="7.4"/></g>
+<g id="camera-042" transform="translate(973.95 402.50)"><title>Камера · Проход стеллажей 04</title><circle class="camera" r="7.4"/></g>
+<g id="camera-043" transform="translate(86.05 483.50)"><title>Камера · Проход стеллажей 05</title><circle class="camera" r="7.4"/></g>
+<g id="camera-044" transform="translate(893.30 483.50)"><title>Камера · Проход стеллажей 06</title><circle class="camera" r="7.4"/></g>
+<g id="camera-045" transform="translate(86.05 564.50)"><title>Камера · Проход стеллажей 07</title><circle class="camera" r="7.4"/></g>
+<g id="camera-046" transform="translate(893.30 564.50)"><title>Камера · Проход стеллажей 08</title><circle class="camera" r="7.4"/></g>
+<g id="camera-047" transform="translate(86.05 632.00)"><title>Камера · Проход стеллажей 09</title><circle class="camera" r="7.4"/></g>
+<g id="camera-048" transform="translate(893.30 632.00)"><title>Камера · Проход стеллажей 10</title><circle class="camera" r="7.4"/></g>
+<g id="camera-049" transform="translate(215.00 826.00)"><title>Камера · Вход или дебаркадер 01</title><circle class="camera" r="7.4"/></g>
+<g id="camera-050" transform="translate(541.00 826.00)"><title>Камера · Вход или дебаркадер 02</title><circle class="camera" r="7.4"/></g>
+<g id="camera-051" transform="translate(966.00 764.00)"><title>Камера · Вход или дебаркадер 03</title><circle class="camera" r="7.4"/></g>
+<g id="camera-052" transform="translate(975.00 625.00)"><title>Камера · Шоурум · вход</title><circle class="camera" r="7.4"/></g>
+<g id="camera-053" transform="translate(972.00 444.00)"><title>Камера · Шоурум · рабочее место 1</title><circle class="camera" r="7.4"/></g>
+<g id="camera-054" transform="translate(972.00 508.00)"><title>Камера · Шоурум · рабочее место 2</title><circle class="camera" r="7.4"/></g>
+<g id="camera-055" transform="translate(332.00 301.00)"><title>Камера · Офис на 8 мест · вход</title><circle class="camera" r="7.4"/></g>
+<g id="camera-056" transform="translate(562.00 301.00)"><title>Камера · Офис на 4 места · вход</title><circle class="camera" r="7.4"/></g>
+<g id="camera-057" transform="translate(679.00 187.00)"><title>Камера · Серверная · вход</title><circle class="camera" r="7.4"/></g>
+<g id="camera-058" transform="translate(752.00 214.00)"><title>Камера · Комната приёма пищи · вхо</title><circle class="camera" r="7.4"/></g>
+<g id="camera-059" transform="translate(762.00 178.00)"><title>Камера · Кухня · вход</title><circle class="camera" r="7.4"/></g>
+<g id="camera-060" transform="translate(319.00 125.00)"><title>Камера · Офис на 8 мест · рабочие ме</title><circle class="camera" r="7.4"/></g>
+<g id="camera-061" transform="translate(581.00 125.00)"><title>Камера · Офис на 4 места · рабочие м</title><circle class="camera" r="7.4"/></g>
+<g id="camera-062" transform="translate(401.00 687.00)"><title>Камера · Отгрузка · рабочие места</title><circle class="camera" r="7.4"/></g>
+<g id="camera-063" transform="translate(497.00 687.00)"><title>Камера · Приёмка · рабочее место 1</title><circle class="camera" r="7.4"/></g>
+<g id="camera-064" transform="translate(674.00 687.00)"><title>Камера · Приёмка · рабочее место 2</title><circle class="camera" r="7.4"/></g>
+<g id="camera-065" transform="translate(927.00 738.00)"><title>Камера · Выдача · рабочие места</title><circle class="camera" r="7.4"/></g>
+<g id="camera-066" transform="translate(177.00 637.00)"><title>Камера · Склад · проём на отгрузку</title><circle class="camera" r="7.4"/></g>
+<g id="camera-067" transform="translate(508.00 637.00)"><title>Камера · Склад · проём на приёмку</title><circle class="camera" r="7.4"/></g>
+<g id="camera-068" transform="translate(830.00 638.00)"><title>Камера · Склад · проём на выдачу</title><circle class="camera" r="7.4"/></g>
+<g id="camera-069" transform="translate(414.00 718.00)"><title>Камера · Проём отгрузка — приёмка</title><circle class="camera" r="7.4"/></g>
+<g id="camera-070" transform="translate(685.00 711.00)"><title>Камера · Проём приёмка — выдача</title><circle class="camera" r="7.4"/></g>
+<g id="camera-071" transform="translate(87.00 606.00)"><title>Камера · Упаковка слева · стол 1</title><circle class="camera" r="7.4"/></g>
+<g id="camera-072" transform="translate(87.00 511.00)"><title>Камера · Упаковка слева · стол 2</title><circle class="camera" r="7.4"/></g>
+<g id="camera-073" transform="translate(973.00 246.00)"><title>Камера · Упаковка справа · стол 1</title><circle class="camera" r="7.4"/></g>
+<g id="camera-074" transform="translate(973.00 341.00)"><title>Камера · Упаковка справа · стол 2</title><circle class="camera" r="7.4"/></g>
+<g id="camera-075" transform="translate(87.00 347.00)"><title>Камера · Ряд 1 · работа слева</title><circle class="camera" r="7.4"/></g>
+<g id="camera-076" transform="translate(973.00 347.00)"><title>Камера · Ряд 1 · работа справа</title><circle class="camera" r="7.4"/></g>
+<g id="camera-077" transform="translate(87.00 428.00)"><title>Камера · Ряд 2 · работа слева</title><circle class="camera" r="7.4"/></g>
+<g id="camera-078" transform="translate(891.00 428.00)"><title>Камера · Ряд 2 · работа справа</title><circle class="camera" r="7.4"/></g>
+<g id="camera-079" transform="translate(87.00 509.00)"><title>Камера · Ряд 3 · работа слева</title><circle class="camera" r="7.4"/></g>
+<g id="camera-080" transform="translate(891.00 509.00)"><title>Камера · Ряд 3 · работа справа</title><circle class="camera" r="7.4"/></g>
+<g id="camera-081" transform="translate(87.00 590.00)"><title>Камера · Ряд 4 · работа слева</title><circle class="camera" r="7.4"/></g>
+<g id="camera-082" transform="translate(891.00 590.00)"><title>Камера · Ряд 4 · работа справа</title><circle class="camera" r="7.4"/></g>
+</g>
+<g id="wifi-points">
+<g id="wifi-001" transform="translate(258.00 219.00)"><title>Wi-Fi 01 · Офис на 8 мест</title><g transform="scale(1.35)"><circle class="wifi" r="7"/><path d="M-4 0Q0 -5 4 0M-2 2Q0 0 2 2" fill="none" stroke="#fff" stroke-width="1.1"/></g></g>
+<g id="wifi-002" transform="translate(538.00 219.00)"><title>Wi-Fi 02 · Офис на 4 места</title><g transform="scale(1.35)"><circle class="wifi" r="7"/><path d="M-4 0Q0 -5 4 0M-2 2Q0 0 2 2" fill="none" stroke="#fff" stroke-width="1.1"/></g></g>
+<g id="wifi-003" transform="translate(586.00 333.00)"><title>Wi-Fi 03 · Проход перед первым рядом</title><g transform="scale(1.35)"><circle class="wifi" r="7"/><path d="M-4 0Q0 -5 4 0M-2 2Q0 0 2 2" fill="none" stroke="#fff" stroke-width="1.1"/></g></g>
+<g id="wifi-004" transform="translate(395.00 402.50)"><title>Wi-Fi 04 · Проход между первым и вторы</title><g transform="scale(1.35)"><circle class="wifi" r="7"/><path d="M-4 0Q0 -5 4 0M-2 2Q0 0 2 2" fill="none" stroke="#fff" stroke-width="1.1"/></g></g>
+<g id="wifi-005" transform="translate(632.00 483.50)"><title>Wi-Fi 05 · Проход между вторым и треть</title><g transform="scale(1.35)"><circle class="wifi" r="7"/><path d="M-4 0Q0 -5 4 0M-2 2Q0 0 2 2" fill="none" stroke="#fff" stroke-width="1.1"/></g></g>
+<g id="wifi-006" transform="translate(395.00 564.50)"><title>Wi-Fi 06 · Проход между третьим и четв</title><g transform="scale(1.35)"><circle class="wifi" r="7"/><path d="M-4 0Q0 -5 4 0M-2 2Q0 0 2 2" fill="none" stroke="#fff" stroke-width="1.1"/></g></g>
+<g id="wifi-007" transform="translate(586.00 632.00)"><title>Wi-Fi 07 · Проход за четвёртым рядом</title><g transform="scale(1.35)"><circle class="wifi" r="7"/><path d="M-4 0Q0 -5 4 0M-2 2Q0 0 2 2" fill="none" stroke="#fff" stroke-width="1.1"/></g></g>
+<g id="wifi-008" transform="translate(306.00 746.00)"><title>Wi-Fi 08 · Отгрузка</title><g transform="scale(1.35)"><circle class="wifi" r="7"/><path d="M-4 0Q0 -5 4 0M-2 2Q0 0 2 2" fill="none" stroke="#fff" stroke-width="1.1"/></g></g>
+<g id="wifi-009" transform="translate(621.00 746.00)"><title>Wi-Fi 09 · Приёмка</title><g transform="scale(1.35)"><circle class="wifi" r="7"/><path d="M-4 0Q0 -5 4 0M-2 2Q0 0 2 2" fill="none" stroke="#fff" stroke-width="1.1"/></g></g>
+<g id="wifi-010" transform="translate(851.00 792.00)"><title>Wi-Fi 10 · Выдача заказов</title><g transform="scale(1.35)"><circle class="wifi" r="7"/><path d="M-4 0Q0 -5 4 0M-2 2Q0 0 2 2" fill="none" stroke="#fff" stroke-width="1.1"/></g></g>
+<g id="wifi-011" transform="translate(812.00 155.00)"><title>Wi-Fi 11 · Кухня</title><g transform="scale(1.35)"><circle class="wifi" r="7"/><path d="M-4 0Q0 -5 4 0M-2 2Q0 0 2 2" fill="none" stroke="#fff" stroke-width="1.1"/></g></g>
+<g id="wifi-012" transform="translate(941.00 536.00)"><title>Wi-Fi · шоурум</title><g transform="scale(1.35)"><circle class="wifi" r="7"/><path d="M-4 0Q0 -5 4 0M-2 2Q0 0 2 2" fill="none" stroke="#fff" stroke-width="1.1"/></g></g>
+</g>
+<g id="cabinet-points">
+<g id="cabinet-001" transform="translate(672.00 129.47)"><title>Центральный шкаф для серверов и ко · 2 сервера и 2 коммутатора по смете</title><rect class="server-unit" x="-17" y="-17" width="16" height="16" rx="1.5"><title>Сервер</title></rect><rect class="server-unit" x="1" y="-17" width="16" height="16" rx="1.5"><title>Сервер</title></rect><rect class="switch-unit" x="-17" y="1" width="16" height="16" rx="1.5"><title>Коммутатор</title></rect><rect class="switch-unit" x="1" y="1" width="16" height="16" rx="1.5"><title>Коммутатор</title></rect></g>
+<g id="cabinet-002" transform="translate(397.00 126.59)"><title>Подпотолочный шкаф под 24-портовый  · 1 коммутатор по смете</title><rect class="switch-unit" x="-8" y="-8" width="16" height="16" rx="1.5"><title>Коммутатор</title></rect></g>
+<g id="cabinet-003" transform="translate(627.00 126.59)"><title>Подпотолочный шкаф под 24-портовый · 1 коммутатор по смете</title><rect class="switch-unit" x="-8" y="-8" width="16" height="16" rx="1.5"><title>Коммутатор</title></rect></g>
+<g id="cabinet-004" transform="translate(86.59 635.50)"><title>Коммутационный шкаф основной скла · 1 коммутатор по смете</title><rect class="switch-unit" x="-8" y="-8" width="16" height="16" rx="1.5"><title>Коммутатор</title></rect></g>
+<g id="cabinet-005" transform="translate(86.59 794.50)"><title>Коммутационный шкаф отгрузки · 1 коммутатор по смете</title><rect class="switch-unit" x="-8" y="-8" width="16" height="16" rx="1.5"><title>Коммутатор</title></rect></g>
+<g id="cabinet-006" transform="translate(510.00 833.41)"><title>Коммутационный шкаф приёмки · 1 коммутатор по смете</title><rect class="switch-unit" x="-8" y="-8" width="16" height="16" rx="1.5"><title>Коммутатор</title></rect></g>
+<g id="cabinet-007" transform="translate(973.41 716.00)"><title>Коммутационный шкаф выдачи заказо · 1 коммутатор по смете</title><rect class="switch-unit" x="-8" y="-8" width="16" height="16" rx="1.5"><title>Коммутатор</title></rect></g>
+</g>
+<g id="pc-points">
+<g id="pc-001" transform="translate(178.00 362.00)"><title>Рабочее место 20 · сканер штрихкодов и этикеточный принтер</title><rect class="pc-barcode" x="-8" y="-8" width="16" height="16" rx="1.5"/><text class="pc-number">20</text></g>
+<g id="pc-002" transform="translate(840.00 362.00)"><title>Рабочее место 21 · сканер штрихкодов и этикеточный принтер</title><rect class="pc-barcode" x="-8" y="-8" width="16" height="16" rx="1.5"/><text class="pc-number">21</text></g>
+<g id="pc-003" transform="translate(178.00 443.00)"><title>Рабочее место 22 · сканер штрихкодов и этикеточный принтер</title><rect class="pc-barcode" x="-8" y="-8" width="16" height="16" rx="1.5"/><text class="pc-number">22</text></g>
+<g id="pc-004" transform="translate(840.00 443.00)"><title>Рабочее место 23 · сканер штрихкодов и этикеточный принтер</title><rect class="pc-barcode" x="-8" y="-8" width="16" height="16" rx="1.5"/><text class="pc-number">23</text></g>
+<g id="pc-005" transform="translate(178.00 524.00)"><title>Рабочее место 24 · сканер штрихкодов и этикеточный принтер</title><rect class="pc-barcode" x="-8" y="-8" width="16" height="16" rx="1.5"/><text class="pc-number">24</text></g>
+<g id="pc-006" transform="translate(840.00 524.00)"><title>Рабочее место 25 · сканер штрихкодов и этикеточный принтер</title><rect class="pc-barcode" x="-8" y="-8" width="16" height="16" rx="1.5"/><text class="pc-number">25</text></g>
+<g id="pc-007" transform="translate(178.00 605.00)"><title>Рабочее место 26 · сканер штрихкодов и этикеточный принтер</title><rect class="pc-barcode" x="-8" y="-8" width="16" height="16" rx="1.5"/><text class="pc-number">26</text></g>
+<g id="pc-008" transform="translate(840.00 605.00)"><title>Рабочее место 27 · сканер штрихкодов и этикеточный принтер</title><rect class="pc-barcode" x="-8" y="-8" width="16" height="16" rx="1.5"/><text class="pc-number">27</text></g>
+<g id="pc-009" transform="translate(178.97 131.43)"><title>Рабочее место 01 · ПК Pentium</title><rect class="pc" x="-8" y="-8" width="16" height="16" rx="1.5"/><text class="pc-number">01</text></g>
+<g id="pc-010" transform="translate(244.97 131.43)"><title>Рабочее место 02 · ПК Pentium</title><rect class="pc" x="-8" y="-8" width="16" height="16" rx="1.5"/><text class="pc-number">02</text></g>
+<g id="pc-011" transform="translate(310.97 131.43)"><title>Рабочее место 03 · ПК Pentium</title><rect class="pc" x="-8" y="-8" width="16" height="16" rx="1.5"/><text class="pc-number">03</text></g>
+<g id="pc-012" transform="translate(179.03 273.40)"><title>Рабочее место 06 · ПК Pentium</title><rect class="pc" x="-8" y="-8" width="16" height="16" rx="1.5"/><text class="pc-number">06</text></g>
+<g id="pc-013" transform="translate(245.03 273.40)"><title>Рабочее место 07 · ПК Pentium</title><rect class="pc" x="-8" y="-8" width="16" height="16" rx="1.5"/><text class="pc-number">07</text></g>
+<g id="pc-014" transform="translate(311.03 273.40)"><title>Рабочее место 08 · ПК Pentium</title><rect class="pc" x="-8" y="-8" width="16" height="16" rx="1.5"/><text class="pc-number">08</text></g>
+<g id="pc-015" transform="translate(91.43 219.03)"><title>Рабочее место 05 · ПК Pentium</title><rect class="pc" x="-8" y="-8" width="16" height="16" rx="1.5"/><text class="pc-number">05</text></g>
+<g id="pc-016" transform="translate(413.40 218.97)"><title>Рабочее место 04 · ПК Pentium</title><rect class="pc" x="-8" y="-8" width="16" height="16" rx="1.5"/><text class="pc-number">04</text></g>
+<g id="pc-017" transform="translate(530.97 131.43)"><title>Рабочее место 09 · ПК Pentium</title><rect class="pc" x="-8" y="-8" width="16" height="16" rx="1.5"/><text class="pc-number">09</text></g>
+<g id="pc-018" transform="translate(531.03 273.40)"><title>Рабочее место 12 · ПК Pentium</title><rect class="pc" x="-8" y="-8" width="16" height="16" rx="1.5"/><text class="pc-number">12</text></g>
+<g id="pc-019" transform="translate(433.60 219.03)"><title>Рабочее место 11 · ПК Pentium</title><rect class="pc" x="-8" y="-8" width="16" height="16" rx="1.5"/><text class="pc-number">11</text></g>
+<g id="pc-020" transform="translate(643.40 218.97)"><title>Рабочее место 10 · ПК Pentium</title><rect class="pc" x="-8" y="-8" width="16" height="16" rx="1.5"/><text class="pc-number">10</text></g>
+<g id="pc-021" transform="translate(764.98 766.05)"><title>Рабочее место 17 · сканер штрихкодов и этикеточный принтер</title><rect class="pc-barcode" x="-8" y="-8" width="16" height="16" rx="1.5"/><text class="pc-number">17</text></g>
+<g id="pc-022" transform="translate(814.98 766.05)"><title>Рабочее место 18 · ПК Pentium</title><rect class="pc" x="-8" y="-8" width="16" height="16" rx="1.5"/><text class="pc-number">18</text></g>
+<g id="pc-023" transform="translate(864.98 766.05)"><title>Рабочее место 19 · ПК Pentium</title><rect class="pc" x="-8" y="-8" width="16" height="16" rx="1.5"/><text class="pc-number">19</text></g>
+<g id="pc-024" transform="translate(312.98 666.95)"><title>Рабочее место 13 · сканер штрихкодов и этикеточный принтер</title><rect class="pc-barcode" x="-8" y="-8" width="16" height="16" rx="1.5"/><text class="pc-number">13</text></g>
+<g id="pc-025" transform="translate(372.98 666.95)"><title>Рабочее место 14 · ПК Pentium</title><rect class="pc" x="-8" y="-8" width="16" height="16" rx="1.5"/><text class="pc-number">14</text></g>
+<g id="pc-026" transform="translate(475.98 666.95)"><title>Рабочее место 15 · сканер штрихкодов и этикеточный принтер</title><rect class="pc-barcode" x="-8" y="-8" width="16" height="16" rx="1.5"/><text class="pc-number">15</text></g>
+<g id="pc-027" transform="translate(636.98 666.95)"><title>Рабочее место 16 · ПК Pentium</title><rect class="pc" x="-8" y="-8" width="16" height="16" rx="1.5"/><text class="pc-number">16</text></g>
+<g id="pc-028" transform="translate(904.95 471.02)"><title>Рабочее место 28 · ПК Pentium</title><rect class="pc" x="-8" y="-8" width="16" height="16" rx="1.5"/><text class="pc-number">28</text></g>
+<g id="pc-029" transform="translate(904.95 535.02)"><title>Рабочее место 29 · ПК Pentium</title><rect class="pc" x="-8" y="-8" width="16" height="16" rx="1.5"/><text class="pc-number">29</text></g>
+</g>
+<g id="printer-points">
+<g id="printer-001" transform="translate(379.20 187.48)"><title>Принтер-сканер 01</title><g transform="scale(1.35)"><rect class="printer" x="-4.5" y="-3.5" width="9" height="7" rx="1"/></g></g>
+<g id="printer-002" transform="translate(609.20 187.48)"><title>Принтер-сканер 02</title><g transform="scale(1.35)"><rect class="printer" x="-4.5" y="-3.5" width="9" height="7" rx="1"/></g></g>
+<g id="printer-003" transform="translate(899.77 738.23)"><title>Принтер 01</title><g transform="scale(1.35)"><rect class="printer" x="-4.5" y="-3.5" width="9" height="7" rx="1"/></g></g>
+<g id="printer-004" transform="translate(920.77 738.23)"><title>Принтер 02</title><g transform="scale(1.35)"><rect class="printer" x="-4.5" y="-3.5" width="9" height="7" rx="1"/></g></g>
+</g>
+<g id="label-points">
+<g id="label-001" transform="translate(178.00 367.40)"><title>Этикеточный принтер · Ряд 01 · слев</title><g transform="scale(1.35)"><path class="printer" d="M0 -5L5 0L0 5L-5 0Z"/></g></g>
+<g id="label-002" transform="translate(840.00 367.40)"><title>Этикеточный принтер · Ряд 01 · спра</title><g transform="scale(1.35)"><path class="printer" d="M0 -5L5 0L0 5L-5 0Z"/></g></g>
+<g id="label-003" transform="translate(178.00 448.40)"><title>Этикеточный принтер · Ряд 02 · слев</title><g transform="scale(1.35)"><path class="printer" d="M0 -5L5 0L0 5L-5 0Z"/></g></g>
+<g id="label-004" transform="translate(840.00 448.40)"><title>Этикеточный принтер · Ряд 02 · спра</title><g transform="scale(1.35)"><path class="printer" d="M0 -5L5 0L0 5L-5 0Z"/></g></g>
+<g id="label-005" transform="translate(178.00 529.40)"><title>Этикеточный принтер · Ряд 03 · слев</title><g transform="scale(1.35)"><path class="printer" d="M0 -5L5 0L0 5L-5 0Z"/></g></g>
+<g id="label-006" transform="translate(840.00 529.40)"><title>Этикеточный принтер · Ряд 03 · спра</title><g transform="scale(1.35)"><path class="printer" d="M0 -5L5 0L0 5L-5 0Z"/></g></g>
+<g id="label-007" transform="translate(178.00 610.40)"><title>Этикеточный принтер · Ряд 04 · слев</title><g transform="scale(1.35)"><path class="printer" d="M0 -5L5 0L0 5L-5 0Z"/></g></g>
+<g id="label-008" transform="translate(840.00 610.40)"><title>Этикеточный принтер · Ряд 04 · спра</title><g transform="scale(1.35)"><path class="printer" d="M0 -5L5 0L0 5L-5 0Z"/></g></g>
+<g id="label-009" transform="translate(102.07 571.60)"><title>Этикеточный принтер · Упаковка сл</title><g transform="scale(1.35)"><path class="printer" d="M0 -5L5 0L0 5L-5 0Z"/></g></g>
+<g id="label-010" transform="translate(957.93 253.40)"><title>Этикеточный принтер · Упаковка сп</title><g transform="scale(1.35)"><path class="printer" d="M0 -5L5 0L0 5L-5 0Z"/></g></g>
+<g id="label-011" transform="translate(305.24 665.96)"><title>Этикеточный принтер · Отгрузка</title><g transform="scale(1.35)"><path class="printer" d="M0 -5L5 0L0 5L-5 0Z"/></g></g>
+<g id="label-012" transform="translate(468.24 665.96)"><title>Этикеточный принтер · Приёмка</title><g transform="scale(1.35)"><path class="printer" d="M0 -5L5 0L0 5L-5 0Z"/></g></g>
+<g id="label-013" transform="translate(772.72 767.04)"><title>Этикеточный принтер · Выдача</title><g transform="scale(1.35)"><path class="printer" d="M0 -5L5 0L0 5L-5 0Z"/></g></g>
+</g>
+<g id="scanner-points">
+<g id="scanner-001" transform="translate(175.12 363.08)"><title>Сканер штрихкодов · Ряд 01 · слева · с подставкой</title><g transform="scale(1.35)"><path class="scanner" d="M0 -4L4 4H-4Z"/></g></g>
+<g id="scanner-002" transform="translate(842.88 363.08)"><title>Сканер штрихкодов · Ряд 01 · справа · с подставкой</title><g transform="scale(1.35)"><path class="scanner" d="M0 -4L4 4H-4Z"/></g></g>
+<g id="scanner-003" transform="translate(175.12 444.08)"><title>Сканер штрихкодов · Ряд 02 · слева · с подставкой</title><g transform="scale(1.35)"><path class="scanner" d="M0 -4L4 4H-4Z"/></g></g>
+<g id="scanner-004" transform="translate(842.88 444.08)"><title>Сканер штрихкодов · Ряд 02 · справа · с подставкой</title><g transform="scale(1.35)"><path class="scanner" d="M0 -4L4 4H-4Z"/></g></g>
+<g id="scanner-005" transform="translate(175.12 525.08)"><title>Сканер штрихкодов · Ряд 03 · слева · с подставкой</title><g transform="scale(1.35)"><path class="scanner" d="M0 -4L4 4H-4Z"/></g></g>
+<g id="scanner-006" transform="translate(842.88 525.08)"><title>Сканер штрихкодов · Ряд 03 · справа · с подставкой</title><g transform="scale(1.35)"><path class="scanner" d="M0 -4L4 4H-4Z"/></g></g>
+<g id="scanner-007" transform="translate(175.12 606.08)"><title>Сканер штрихкодов · Ряд 04 · слева · с подставкой</title><g transform="scale(1.35)"><path class="scanner" d="M0 -4L4 4H-4Z"/></g></g>
+<g id="scanner-008" transform="translate(842.88 606.08)"><title>Сканер штрихкодов · Ряд 04 · справа · с подставкой</title><g transform="scale(1.35)"><path class="scanner" d="M0 -4L4 4H-4Z"/></g></g>
+<g id="scanner-009" transform="translate(102.07 565.30)"><title>Сканер штрихкодов · Упаковка слев · с подставкой</title><g transform="scale(1.35)"><path class="scanner" d="M0 -4L4 4H-4Z"/></g></g>
+<g id="scanner-010" transform="translate(957.93 247.10)"><title>Сканер штрихкодов · Упаковка спра · с подставкой</title><g transform="scale(1.35)"><path class="scanner" d="M0 -4L4 4H-4Z"/></g></g>
+<g id="scanner-011" transform="translate(319.82 665.96)"><title>Сканер штрихкодов · Отгрузка · с подставкой</title><g transform="scale(1.35)"><path class="scanner" d="M0 -4L4 4H-4Z"/></g></g>
+<g id="scanner-012" transform="translate(482.82 665.96)"><title>Сканер штрихкодов · Приёмка · с подставкой</title><g transform="scale(1.35)"><path class="scanner" d="M0 -4L4 4H-4Z"/></g></g>
+<g id="scanner-013" transform="translate(758.14 767.04)"><title>Сканер штрихкодов · Выдача · с подставкой</title><g transform="scale(1.35)"><path class="scanner" d="M0 -4L4 4H-4Z"/></g></g>
+</g>
+<rect x="80" y="903" width="900" height="96" rx="10" class="panel"/>
+<g id="legend-1" transform="translate(103.00 922.00)"><title>Камеры · 82</title><path class="camera-fov" d="M0 0L12 -20.78L12 20.78Z"/><circle class="camera" r="7.4"/></g>
+<text x="122" y="927" class="legend" >Камеры · 82</text>
+<g id="legend-2" transform="translate(276.00 922.00)"><title>Wi‑Fi · 12</title><g transform="scale(1.35)"><circle class="wifi" r="7"/><path d="M-4 0Q0 -5 4 0M-2 2Q0 0 2 2" fill="none" stroke="#fff" stroke-width="1.1"/></g></g>
+<text x="295" y="927" class="legend" >Wi‑Fi · 12</text>
+<g id="legend-3" transform="translate(451.00 922.00)"><title>Коммутаторы · 8</title><rect class="switch-unit" x="-8" y="-8" width="16" height="16" rx="1.5"><title>Коммутатор</title></rect></g>
+<text x="470" y="927" class="legend" >Коммутаторы · 8</text>
+<g id="legend-4" transform="translate(664.00 922.00)"><title>Серверы · 2</title><rect class="server-unit" x="-8" y="-8" width="16" height="16" rx="1.5"><title>Сервер</title></rect></g>
+<text x="683" y="927" class="legend" >Серверы · 2</text>
+<g id="legend-5" transform="translate(817.00 922.00)"><title>Рабочие места · 18</title><rect class="pc" x="-8" y="-8" width="16" height="16" rx="1.5"/></g>
+<text x="836" y="927" class="legend" >Рабочие места · 18</text>
+<g id="legend-6" transform="translate(103.00 951.00)"><title>Места со штрихкодами · 11</title><rect class="pc-barcode" x="-8" y="-8" width="16" height="16" rx="1.5"/></g>
+<text x="122" y="956" class="legend" >Места со штрихкодами · 11</text>
+<g id="legend-7" transform="translate(333.00 951.00)"><title>Принтеры и МФУ · 4</title><g transform="scale(1.35)"><rect class="printer" x="-4.5" y="-3.5" width="9" height="7" rx="1"/></g></g>
+<text x="352" y="956" class="legend" >Принтеры и МФУ · 4</text>
+<g id="legend-8" transform="translate(526.00 951.00)"><title>Этикеточные принтеры · 13</title><g transform="scale(1.35)"><path class="printer" d="M0 -5L5 0L0 5L-5 0Z"/></g></g>
+<text x="545" y="956" class="legend" >Этикеточные принтеры · 13</text>
+<g id="legend-9" transform="translate(753.00 951.00)"><title>Сканеры с подставками · 13</title><g transform="scale(1.35)"><path class="scanner" d="M0 -4L4 4H-4Z"/></g></g>
+<text x="772" y="956" class="legend" >Сканеры с подставками · 13</text>
+<text x="100" y="981" class="legend-note" >Серый треугольник показывает направление камеры условным сектором 120°. Квадраты в 7 шкафах показывают комплектацию по смете.</text>
+</svg>
